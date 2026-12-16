@@ -34,17 +34,18 @@
 
 ---
 
-## Mẫu Prompt Bắt Đầu Thực Hành Ngay
+## Bộ Prompt Chuẩn Để Giao Agent Cài Đặt & Luận Giải
+
+> Xem trọn bộ 3 mẫu Prompt chi tiết (Cài đặt tự động + Phỏng vấn đầu vào Dương/Âm lịch & Gia đình + Bản điền nhanh) tại: **[`BO_PROMPT_CAI_DAT_VA_LUAN_GIAI_TU_VI.md`](./BO_PROMPT_CAI_DAT_VA_LUAN_GIAI_TU_VI.md)**
+
+### 1. Prompt giao Agent tự cài repo này trên máy mới
 ```text
-Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`): Lập bộ hồ sơ SOP V3.0 đầy đủ (10 file Markdown + Tinh bàn HTML 12 cung + QA đối chiếu 13 bước) cho đương số: Họ tên [Họ tên có dấu], Giới tính [Nam/Nữ], Ngày sinh Dương lịch [YYYY-MM-DD], Giờ sinh [HH:MM].
+Hãy giúp tôi cài đặt trọn bộ công cụ Chiêm tinh AI (Team 16) từ repo `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git`: kiểm tra Python 3.11-3.13 & Git, clone repo (hoặc dùng thư mục hiện tại), cài vào `%USERPROFILE%\.gemini\config\` (giữ nguyên các Team/Skill khác đang có), cài `requirements.txt` (`iztro-py`, `lunar-python`), chạy `setup_portable_antigravity.py` và chạy test `destiny_pipeline.py --help` đạt Exit code 0 rồi báo sẵn sàng.
 ```
 
+### 2. Prompt phân tích & luận giải đầu vào (Hỏi Dương/Âm lịch + Gia đình nếu có)
 ```text
-Chạy `destiny_pipeline.py` bằng Python xuất `facts_*.json` + Tinh bàn HTML 12 cung rồi luận chuyên sâu 12 cung Tử Vi (tách rạch ròi Sao Tọa Thủ / Hội Chiếu / Giáp Cung), định Dụng Thần Bát Tự 24 Tiết Khí và 18 chỉ số Thần Số Học Pythagoras.
-```
-
-```text
-Luận hợp tuổi Hôn Phối / Hợp Tác Làm Ăn giữa 2 đương số [Người A] và [Người B] theo quy chuẩn SOP V3.0, kèm chuyên đề Niên vận Kim Lâu – Hoang Ốc – Tam Tai 10 năm tới và kiểm toán độc lập bằng `qa_dossier_auditor.py`.
+Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) theo chuẩn SOP V3.0 (cấm AI tự nhẩm lịch/an sao). Hãy hỏi tôi nhập đủ: (1) Họ tên có dấu, (2) Giới tính, (3) Ngày-Tháng-Năm sinh (Dương lịch hoặc Âm lịch — nếu Âm lịch bắt buộc dùng `lunar_python` quy đổi sang Dương lịch xác nhận lại), (4) Giờ sinh. Sau đó hỏi tiếp xem tôi có muốn nhập thêm thông tin Vợ/Chồng và Các con để đối chiếu mối liên quan trong gia đình hay không (nếu không có thì chỉ lập và luận giải chuyên sâu cho 1 người). Đủ dữ liệu mới chạy `destiny_pipeline.py` xuất `facts_*.json` + Tinh bàn HTML 12 cung, viết luận giải chuyên sâu SOP V3.0 và kiểm toán bằng `qa_dossier_auditor.py` đạt Exit code 0.
 ```
 
 ---

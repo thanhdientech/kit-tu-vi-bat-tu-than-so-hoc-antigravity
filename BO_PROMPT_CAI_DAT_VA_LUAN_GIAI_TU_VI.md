@@ -1,0 +1,74 @@
+# Bộ Prompt Chuẩn: Tự Động Cài Đặt Repo & Luận Giải Tử Vi – Bát Tự – Thần Số Học (Cá Nhân & Gia Đình)
+
+> Dùng kèm với repo Private: `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity`
+> Chỉ cần **copy đúng 1 trong 3 mẫu Prompt dưới đây** và dán vào khung chat **Google Antigravity**.
+
+---
+
+## PROMPT 1 — Giao AI Agent Tự Động Cài Đặt Repo Này Trên Máy Mới (1 Lần Duy Nhất)
+
+```text
+Hãy giúp tôi cài đặt trọn bộ công cụ Chiêm tinh AI (Team 16: Tử Vi Đẩu Số iztro-py, Bát Tự 24 Tiết Khí lunar_python, Thần Số Học Pythagoras/Phillips & QA 13 bước) từ repo Git `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git` vào Google Antigravity trên máy này.
+
+Thực hiện tuần tự từng bước và báo kết quả thực tế (Exit code 0):
+1. Kiểm tra máy đã có Python (3.11–3.13) và Git chưa; nếu thiếu thì hướng dẫn rõ link tải để tôi cài.
+2. Nếu thư mục hiện tại chưa có file `CAI_DAT_1_CLICK_WINDOWS.bat` thì chạy `git clone https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git` (nếu cần đăng nhập GitHub tài khoản đã được cấp quyền thì nhắc tôi đăng nhập).
+3. Sao chép cấu hình vào `%USERPROFILE%\.gemini\config\` (tương đương chạy `CAI_DAT_1_CLICK_WINDOWS.bat` — gộp thêm an toàn, không xóa các Team/Skill khác tôi đang có).
+4. Cài đầy đủ thư viện Python trong `requirements.txt` (đặc biệt đảm bảo cài thành công `iztro-py` và `lunar-python`).
+5. Chạy `python "%USERPROFILE%\.gemini\config\scripts\setup_portable_antigravity.py"` để đăng ký MCP `agy-skill-hub`, 2 Hooks và dựng chỉ mục tìm kiếm FTS5.
+6. Chạy lệnh kiểm thử thực tế:
+   `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py" --help`
+   Xác nhận `Exit code 0` rồi báo tôi mở lại Google Antigravity và sẵn sàng nhập thông tin lập lá số!
+```
+
+---
+
+## PROMPT 2 — Prompt Phân Tích & Luận Giải Chuyên Sâu (Tự Hỏi Dương/Âm Lịch + Hỏi Thêm Vợ/Chồng/Con Nếu Có)
+
+```text
+Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) theo đúng chuẩn SOP V3.0 và thiết luật chống ảo giác (CẤM AI tự nhẩm lịch, tự an sao hay cộng số bằng trí nhớ).
+
+HÃY BẮT ĐẦU BẰNG CÁCH PHỎNG VẤN ĐẦU VÀO THEO ĐÚNG 2 BƯỚC DƯỚI ĐÂY (CHƯA CHẠY CODE KHI CHƯA ĐỦ DỮ LIỆU):
+
+### BƯỚC 1 — Hỏi thông tin Đương số chính:
+Hãy mời tôi nhập rõ 5 thông tin sau:
+1. Họ và tên khai sinh đầy đủ có dấu.
+2. Giới tính (Nam / Nữ).
+3. Ngày – Tháng – Năm sinh và ghi rõ là **Dương lịch** hay **Âm lịch** (nếu là Âm lịch ghi rõ có phải tháng nhuận hay không).
+4. Giờ – Phút sinh (theo 24h, ví dụ `08:30` hoặc khung giờ Tý/Sửu/Dần...; nếu không nhớ giờ sinh thì ghi "Không rõ").
+5. Nơi sinh (tùy chọn) & Năm mục tiêu muốn xem vận hạn (mặc định năm hiện tại).
+
+### BƯỚC 2 — Hỏi tiếp thông tin Gia đình (Vợ/Chồng & Các Con) để đối chiếu mối liên quan:
+Sau khi tôi cung cấp (hoặc hỏi gộp rõ ràng ngay trong bảng hỏi), hãy hỏi tiếp:
+- "Anh/chị có muốn nhập thêm thông tin **Vợ/Chồng** và **Các con** (Họ tên có dấu, Giới tính, Ngày-Tháng-Năm sinh Dương/Âm lịch, Giờ sinh) để hệ thống lập lá số đồng thời và **phân tích mối liên quan giữa các thành viên trong gia đình** (Hôn phối Phu Thê, Dụng Thần bổ khuyết nhau, cung Tử Tức – định hướng nuôi dạy con, đại vận giao nhau & niên vận chung) không?"
+- Nếu tôi trả lời **KHÔNG có / chỉ xem 1 người** → chỉ chạy phân tích chuyên sâu cho đúng 1 người.
+- Nếu tôi cung cấp **thêm Vợ/Chồng và/hoặc Các con** → lập hồ sơ cho từng thành viên VÀ viết thêm chuyên đề phân tích mối liên quan giữa cả gia đình.
+
+### QUY TẮC THỰC THI BẮT BUỘC SAU KHI ĐÃ CÓ ĐỦ THÔNG TIN:
+1. **Xử lý ngày Âm lịch tuyệt đối chính xác:** Nếu người dùng nhập ngày **Âm lịch**, BẮT BUỘC chạy Python dùng thư viện `lunar_python` (`Lunar.fromYmd(nam, thang, ngay).getSolar()`) để đổi sang **Dương lịch** (cấm tự nhẩm!), in rõ ngày Dương lịch đã quy đổi để người dùng xác nhận khớp 100% trước khi lập lá số.
+2. **Xử lý trường hợp thiếu giờ sinh:** Nếu đương số không nhớ giờ sinh, CHỈ chạy Thần Số Học + 3 trụ Năm–Tháng–Ngày của Bát Tự; tuyệt đối KHÔNG tự bịa giờ sinh để lập lá số Tử Vi.
+3. **Chạy động cơ tất định bắt buộc (`Exit code 0`):**
+   - Xem **1 người:** Chạy `destiny_pipeline.py --name ... --dob YYYY-MM-DD --time HH:MM --gender ... --output-dir ...` xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và **Tinh bàn HTML 12 cung**.
+   - Xem **Gia đình (>= 2 người):** Lưu file JSON danh sách thành viên và chạy `destiny_pipeline.py --input profiles.json --output-dir ... --group-by-member` xuất đủ `facts_*.json` & Tinh bàn HTML cho từng người.
+4. **Luận giải chuyên sâu SOP V3.0 (bám sát `facts_*.json` 100%):**
+   - Tử Vi Đẩu Số: tách rạch ròi 3 tầng sao (**Sao Tọa Thủ** ≠ **Xung Chiếu / Tam Hợp Hội Chiếu** ≠ **Giáp Cung**), Tứ Hóa, Lai Nhân Cung, Đại Vận & Tiểu Hạn.
+   - Bát Tự 24 Tiết Khí: định rõ **Dụng Thần – Hỷ Thần – Kỵ Thần** từ Lệnh Tháng Tiết khí.
+   - Thần Số Học Song Hệ: 18 chỉ số Pythagoras + Biểu đồ 3×3 Phillips + 4 Đỉnh Kim Tự Tháp + Năm Cá Nhân.
+   - Xuất đủ bộ **10 file Mệnh Thư SOP V3.0 (`00`..`09`)** cho từng người; nếu có gia đình, bổ sung chuyên đề **Hôn phối – Con cái – Mối liên quan tương sinh/tương khắc & Niên vận chung**.
+5. **QA Độc Lập 13 Bước Bắt Buộc:** Chạy `qa_dossier_auditor.py --dossier-dir ... --facts-dir ...` đạt `Exit code 0`, kiểm tra Tinh bàn HTML và in Scorecard iFixAi Grade A/B trước khi bàn giao.
+```
+
+---
+
+## PROMPT 3 — Bản Điền Nhanh Trong 1 Tin Nhắn (Khi Đã Có Sẵn Thông Tin)
+
+```text
+Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) lập lá số và luận giải chuyên sâu SOP V3.0 (đổi Âm lịch sang Dương lịch bằng `lunar_python` nếu nhập Âm lịch, chạy `destiny_pipeline.py` xuất `facts_*.json` + Tinh bàn HTML 12 cung, luận 10 file chuyên sâu + chạy `qa_dossier_auditor.py` Exit code 0):
+
+- Đương số chính: Họ tên [Nguyễn Văn A] | Giới tính [Nam/Nữ] | Ngày sinh [DD/MM/YYYY — Dương lịch / Âm lịch] | Giờ sinh [HH:MM] | Nơi sinh [Tỉnh/TP]
+- Thành viên gia đình (để trống hoặc ghi "Không có — chỉ xem 1 người" nếu xem cá nhân):
+  + Vợ/Chồng: Họ tên [...] | Giới tính [...] | Ngày sinh [... — Dương/Âm lịch] | Giờ sinh [...]
+  + Con 1: Họ tên [...] | Giới tính [...] | Ngày sinh [... — Dương/Âm lịch] | Giờ sinh [...]
+  + Con 2: Họ tên [...] | Giới tính [...] | Ngày sinh [... — Dương/Âm lịch] | Giờ sinh [...]
+- Năm muốn xem vận hạn: [2026]
+```
