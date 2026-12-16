@@ -1,6 +1,6 @@
 # Bộ Prompt Chuẩn: Tự Động Cài Đặt Repo & Luận Giải Tử Vi – Bát Tự – Thần Số Học (Cá Nhân & Gia Đình)
 
-> Dùng kèm với repo Private: `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity`
+> Dùng kèm với repo GitHub (Public): `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity`
 > Chỉ cần **copy đúng 1 trong 3 mẫu Prompt dưới đây** và dán vào khung chat **Google Antigravity**.
 
 ---
@@ -12,7 +12,7 @@ Hãy giúp tôi cài đặt trọn bộ công cụ Chiêm tinh AI (Team 16: Tử
 
 Thực hiện tuần tự từng bước và báo kết quả thực tế (Exit code 0):
 1. Kiểm tra máy đã có Python (3.11–3.13) và Git chưa; nếu thiếu thì hướng dẫn rõ link tải để tôi cài.
-2. Nếu thư mục hiện tại chưa có file `CAI_DAT_1_CLICK_WINDOWS.bat` thì chạy `git clone https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git` (nếu cần đăng nhập GitHub tài khoản đã được cấp quyền thì nhắc tôi đăng nhập).
+2. Nếu thư mục hiện tại chưa có file `CAI_DAT_1_CLICK_WINDOWS.bat` thì chạy `git clone https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git` (repo công khai, tải thẳng không cần đăng nhập).
 3. Sao chép cấu hình vào `%USERPROFILE%\.gemini\config\` (tương đương chạy `CAI_DAT_1_CLICK_WINDOWS.bat` — gộp thêm an toàn, không xóa các Team/Skill khác tôi đang có).
 4. Cài đầy đủ thư viện Python trong `requirements.txt` (đặc biệt đảm bảo cài thành công `iztro-py` và `lunar-python`).
 5. Chạy `python "%USERPROFILE%\.gemini\config\scripts\setup_portable_antigravity.py"` để đăng ký MCP `agy-skill-hub`, 2 Hooks và dựng chỉ mục tìm kiếm FTS5.
