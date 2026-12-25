@@ -1,19 +1,19 @@
 ---
 name: tu-vi-bat-tu-than-so-hoc
-description: "Luận giải Tử Vi Đẩu Số (iztro-py), Bát Tự 24 Tiết Khí & Thần Số Học Pythagoras: xuất 10 hồ sơ SOP V3.0 & tinh bàn HTML."
+description: "Luận giải Tử Vi Đẩu Số (iztro-py), Bát Tự 24 Tiết Khí, Thần Số Học & Phong Thủy Thiên Kỷ Nghê Hải Hạ: xuất hồ sơ SOP V3.0 & tinh bàn HTML."
 group: "Huyền Học & Khai Vấn"
 ---
 
-# Hệ Thống Luận Giải Toàn Diện Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học (`SOP V3.0`)
+# Hệ Thống Luận Giải Toàn Diện Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học • Phong Thủy & Kinh Dịch Thiên Kỷ (`SOP V3.0`)
 
 <!-- JAVIS_TRIGGER_ARCHIVE_START -->
 ## Khi nào dùng (Triggers & Ngữ cảnh kích hoạt đầy đủ)
 
-> Kích hoạt khi người dùng yêu cầu lập lá số và luận giải Tử Vi Đẩu Số (12 cung, 14 chính tinh, Tứ Hóa, Lai Nhân Cung, Đại Vận, Tiểu Hạn), lập Tứ Trụ Bát Tự Tử Bình chuẩn 24 Tiết Khí (Nhật Chủ, Dụng Thần, Hỷ Thần, Kỵ Thần, Thập Thần, Nạp Âm 60 Hoa Giáp), tính Thần Số Học Pythagoras / Nhân Số Học (Đường Đời, Sứ Mệnh, Linh Hồn, Nhân Cách, 4 Đỉnh Kim Tự Tháp, Biểu Đồ Ngày Sinh 3x3 & Mũi Tên), thẩm định 7 Đại Họa Sinh Mạng, xem tuổi Hôn Phối / Bạn Làm Ăn / Kim Lâu / Hoang Ốc / Tam Tai / Căn Tu Tâm Linh, hoặc xuất trọn bộ 10 tệp Hồ sơ Mệnh Thư SOP V3.0 kèm bản đồ Tinh bàn HTML 12 cung tương tác.
-> TRIGGERS: "tử vi", "tu vi", "tử vi đẩu số", "tu vi dau so", "lá số tử vi", "la so tu vi", "bát tự", "bat tu", "tứ trụ", "tu tru", "tử bình", "tu binh", "dụng thần", "dung than", "thần số học", "than so hoc", "nhân số học", "nhan so hoc", "pythagoras", "numerology", "iztro", "mệnh thư", "menh thu", "lai nhân cung", "kim tự tháp thần số học", "kim lâu", "hoang ốc", "tam tai", "hôn phối", "căn tu", "7 đại họa".
+> Kích hoạt khi người dùng yêu cầu lập lá số và luận giải Tử Vi Đẩu Số (12 cung, 14 chính tinh, Tứ Hóa, Lai Nhân Cung, Đại Vận, Tiểu Hạn, pháp luận Thiên Cơ Đạo Nghê Hải Hạ), lập Tứ Trụ Bát Tự Tử Bình chuẩn 24 Tiết Khí (Nhật Chủ, Dụng Thần, Hỷ Thần, Kỵ Thần, Thập Thần, Nạp Âm 60 Hoa Giáp), tính Thần Số Học Pythagoras / Nhân Số Học (Đường Đời, Sứ Mệnh, Linh Hồn, Nhân Cách, 4 Đỉnh Kim Tự Tháp, Biểu Đồ Ngày Sinh 3x3 & Mũi Tên), xem Phong Thủy Dương Trạch 64 Cục theo Hậu Thiên Bát Quái (Địa Mạch Đạo — Nghê Hải Hạ: phòng ngủ, bếp, phòng khách, WC, hóa giải 1/3 hung vận Tử Vi), tra Kinh Dịch 64 Quẻ (Nhân Gian Đạo), phân tích Tam Tài / Tiểu Lục Nhâm, thẩm định 7 Đại Họa Sinh Mạng, xem tuổi Hôn Phối / Bạn Làm Ăn / Kim Lâu / Hoang Ốc / Tam Tai / Căn Tu Tâm Linh, hoặc xuất trọn bộ Hồ sơ Mệnh Thư SOP V3.0 kèm bản đồ Tinh bàn HTML 12 cung tương tác.
+> TRIGGERS: "tử vi", "tu vi", "tử vi đẩu số", "tu vi dau so", "lá số tử vi", "la so tu vi", "bát tự", "bat tu", "tứ trụ", "tu tru", "tử bình", "tu binh", "dụng thần", "dung than", "thần số học", "than so hoc", "nhân số học", "nhan so hoc", "pythagoras", "numerology", "iztro", "mệnh thư", "menh thu", "lai nhân cung", "kim tự tháp thần số học", "kim lâu", "hoang ốc", "tam tai", "hôn phối", "căn tu", "7 đại họa", "nghê hải hạ", "nghe hai ha", "ni haixia", "thiên kỷ", "thien ky", "dương trạch", "duong trach", "phong thủy nhà ở", "phong thuy", "64 cục dương trạch", "kinh dịch 64 quẻ", "kinh dich", "tiểu lục nhâm", "địa mạch đạo", "thiên cơ đạo", "nhân gian đạo".
 <!-- JAVIS_TRIGGER_ARCHIVE_END -->
 
-- **Nguồn gốc / Kho Git Upstream:** [Sylar-Long/iztro-py (Thiên Văn Bát Tự & Tử Vi)](https://github.com/Sylar-Long/iztro-py) (`Open-Source Git Repo (Python)`)
+- **Nguồn gốc / Kho Git Upstream:** [Sylar-Long/iztro-py (Thiên Văn Bát Tự & Tử Vi)](https://github.com/Sylar-Long/iztro-py) · [jonhnsonzz/nihaisha-tianji (Thiên Kỷ — MIT)](https://github.com/jonhnsonzz/nihaisha-tianji) · [Renhuai123/ziwei-doushu (Tử Vi Thiên Kỷ — MIT/CC BY 4.0)](https://github.com/Renhuai123/ziwei-doushu) · [zenoyang-ai/nihaixia-tianji-skill (Tam Tài & Tiểu Lục Nhâm — MIT)](https://github.com/zenoyang-ai/nihaixia-tianji-skill)
 
 ## 1. Thiết Luật Chống Ảo Giác Ngành #11 (`GEMINI.md` — Cấm Tự Nhẩm Bằng LLM)
 
@@ -35,6 +35,9 @@ group: "Huyền Học & Khai Vấn"
 | **Chuyên Đề 7 Đại Họa, Hôn Phối & Căn Tu** | [`references/02-chuyen-de-7-dai-hoa-sinh-mang-va-hon-phoi-can-tu.md`](./references/02-chuyen-de-7-dai-hoa-sinh-mang-va-hon-phoi-can-tu.md) | Ma trận thẩm định 7 đại họa sinh mạng + Bộ sao cứu giải; Hôn phối, Bạn làm ăn, Kim Lâu/Hoang Ốc/Tam Tai & Thẩm tra Căn tu tâm linh. |
 | **Thuật Toán Thần Số Học Song Hệ & API** | [`references/03-thuat-toan-than-so-hoc-song-he-va-api.md`](./references/03-thuat-toan-than-so-hoc-song-he-va-api.md) | Công thức 18 chỉ số Pythagoras Quốc Tế (`Goodwin/Decoz`), quy tắc tách chữ `Y`, Nhân Số Học (`Phillips` 3x3 & 8 Mũi tên) & tham chiếu đa hệ API. |
 | **Cổ Thư Tử Vi – Bát Tự & Trích Dẫn Cấp 1** | [`references/04-co-thu-tu-vi-bat-tu-va-quy-chuan-trich-dan.md`](./references/04-co-thu-tu-vi-bat-tu-va-quy-chuan-trich-dan.md) | Phương pháp định Dụng Thần (Điều Hậu / Phù Ức / Thông Quan), danh mục Cổ thư chuẩn Chốt 2 & quy tắc trình bày nguồn 3 tầng. |
+| **Thiên Cơ Đạo — Tử Vi Thực Chiến Nghê Hải Hạ** | [`references/05-nghe-hai-ha-thien-co-dao-tu-vi-thuc-chien.md`](./references/05-nghe-hai-ha-thien-co-dao-tu-vi-thuc-chien.md) | Pháp luận 9 bước Tam Hợp phái Thiên Kỷ, 14 chính tinh, Tứ Hóa, 14 cách cục, liên kết 12 cung ↔ tạng phủ Đông y & Ngũ Hình diện tướng. |
+| **Địa Mạch Đạo — Dương Trạch Phong Thủy 64 Cục** | [`references/06-nghe-hai-ha-dia-mach-dao-duong-trach-phong-thuy.md`](./references/06-nghe-hai-ha-dia-mach-dao-duong-trach-phong-thuy.md) | Hậu Thiên Bát Quái 8 phương vị gia đình, 64 Cục Dương Trạch, vị trí phòng ngủ–bếp–WC–phòng khách & phép hóa giải 1/3 hung vận Tử Vi. |
+| **Nhân Gian Đạo — Kinh Dịch 64 Quẻ & Tiểu Lục Nhâm** | [`references/07-nghe-hai-ha-nhan-gian-dao-kinh-dich-64-que.md`](./references/07-nghe-hai-ha-nhan-gian-dao-kinh-dich-64-que.md) | Bảng tra đủ 64 Quẻ Kinh Dịch xử thế, khung phân tích quyết định Tam Tài (Thiên–Địa–Nhân) + 6 Thời Vị Quẻ Càn & Tiểu Lục Nhâm. |
 
 ---
 

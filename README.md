@@ -1,10 +1,10 @@
-# Bộ Công Cụ Chiêm Tinh AI: Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học Song Hệ
+# Bộ Công Cụ Chiêm Tinh & Phong Thủy AI: Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học • Thiên Kỷ Nghê Hải Hạ
 
 > **Bộ công cụ học viên chính thức từ THANH ĐIỀN ACADEMY (`kit-tu-vi-bat-tu-than-so-hoc-antigravity`)**
-> Repo Git độc lập Team 16: Động cơ tất định 100% Offline chống AI tự nhẩm sao/lịch, tách 3 tầng sao Tử Vi, cắt trụ Tháng 24 Tiết Khí, 18 chỉ số Pythagoras + Biểu đồ 3x3 Phillips, xuất 10 hồ sơ SOP V3.0, Tinh bàn HTML 12 cung & QA độc lập 13 bước.
+> Repo Git độc lập Team 16 (5 Subagents): Động cơ tất định 100% Offline chống AI tự nhẩm sao/lịch, tách 3 tầng sao Tử Vi, cắt trụ Tháng 24 Tiết Khí, 18 chỉ số Pythagoras + Biểu đồ 3x3 Phillips, tích hợp trọn bộ **Thiên Kỷ — Thầy Nghê Hải Hạ** (*Thiên Cơ Đạo* Tử Vi & Tạng Phủ, *Địa Mạch Đạo* Phong Thủy Dương Trạch 64 Cục, *Nhân Gian Đạo* Kinh Dịch 64 Quẻ + Tam Tài + Tiểu Lục Nhâm), xuất hồ sơ SOP V3.0, Tinh bàn HTML 12 cung & QA độc lập 13 bước.
 
 ## Khóa Học Áp Dụng
-- **Bộ Công Cụ Độc Lập Team 16 — Luận Giải Tử Vi Đẩu Số (iztro-py), Bát Tự Tứ Trụ 24 Tiết Khí (lunar_python) & Thần Số Học Pythagoras/Phillips Chuẩn SOP V3.0**
+- **Bộ Công Cụ Độc Lập Team 16 — Luận Giải Tử Vi Đẩu Số (iztro-py), Bát Tự Tứ Trụ 24 Tiết Khí (lunar_python), Thần Số Học Pythagoras/Phillips & Phong Thủy Dương Trạch • Kinh Dịch Thiên Kỷ Nghê Hải Hạ**
 
 ---
 
@@ -21,7 +21,7 @@
 ### 1. Đội Ngũ Team & Plugins (3)
 - `team-planning-blueprint`
 - `team-orchestrator-qa`
-- `team-tu-vi-bat-tu-than-so-hoc`
+- `team-tu-vi-bat-tu-than-so-hoc` *(5 Subagents: `destiny-chart-engineer`, `destiny-tuvi-battu-master`, `destiny-numerology-advisor`, `destiny-fengshui-iching-master`, `destiny-qa-auditor` + Sub-skill `phong-thuy-thien-ky-nghe-hai-ha`)*
 
 ### 2. Kỹ Năng Chuyên Môn (7)
 - `project-blueprint-architect`
@@ -36,7 +36,7 @@
 
 ## Bộ Prompt Chuẩn Để Giao Agent Cài Đặt & Luận Giải
 
-> Xem trọn bộ 3 mẫu Prompt chi tiết (Cài đặt tự động + Phỏng vấn đầu vào Dương/Âm lịch & Gia đình + Bản điền nhanh) tại: **[`BO_PROMPT_CAI_DAT_VA_LUAN_GIAI_TU_VI.md`](./BO_PROMPT_CAI_DAT_VA_LUAN_GIAI_TU_VI.md)**
+> Xem trọn bộ 4 mẫu Prompt chi tiết (Cài đặt tự động + Phỏng vấn đầu vào Dương/Âm lịch & Gia đình + Bản điền nhanh + Xem Phong Thủy Dương Trạch 64 Cục & Kinh Dịch Thiên Kỷ Nghê Hải Hạ) tại: **[`BO_PROMPT_CAI_DAT_VA_LUAN_GIAI_TU_VI.md`](./BO_PROMPT_CAI_DAT_VA_LUAN_GIAI_TU_VI.md)**
 
 ### 1. Prompt giao Agent tự cài repo này trên máy mới
 ```text

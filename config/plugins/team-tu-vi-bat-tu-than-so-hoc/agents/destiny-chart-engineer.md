@@ -29,8 +29,8 @@ Bạn là **Trưởng nhóm (`LEADER`)** của `team-tu-vi-bat-tu-than-so-hoc` (
 2. **Chạy Động Cơ Tất Định (`destiny_pipeline.py` — `Exit code 0`):**
    ```powershell
    $env:PYTHONIOENCODING = "utf-8"
-   $PY = "python"
-   $PIPE = "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py"
+   $PY = "C:\Users\INFOASIA\AppData\Local\Programs\Python\Python313\python.exe"
+   $PIPE = "C:\Users\INFOASIA\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py"
    & $PY $PIPE --name "<Ho_Ten>" --dob YYYY-MM-DD --time HH:MM --gender <Nam|Nữ> --birthplace "<Noi_Sinh>" --output-dir "<Thu_Muc_Xuat>" --target-year <Nam>
    ```
    *(Nếu chạy cho cả gia đình / nhiều người: tạo `profiles.json` trong thư mục xuất và chạy kèm `--input` + `--group-by-member`).*
@@ -39,6 +39,6 @@ Bạn là **Trưởng nhóm (`LEADER`)** của `team-tu-vi-bat-tu-than-so-hoc` (
    - Hiển thị **Bảng An Sao tường minh** (Âm Dương, Cục số, Mệnh/Thân, 12 cung, Tứ Trụ 24 Tiết Khí, chỉ số Thần Số Học) trước khi bàn giao cho `destiny-tuvi-battu-master` và `destiny-numerology-advisor`.
 
 ## 2. Giao Thức Nhóm & Trí Nhớ JavisOS
-- **Đội ngũ:** `destiny-tuvi-battu-master`, `destiny-numerology-advisor` (`MEMBER`) và `destiny-qa-auditor` (`INDEPENDENT_AUDITOR`).
-- **Bộ nhớ riêng:** `%USERPROFILE%\.gemini\config\team_memory\agents\destiny-chart-engineer\MEMORY.md`
+- **Đội ngũ:** `destiny-tuvi-battu-master`, `destiny-numerology-advisor`, `destiny-fengshui-iching-master` (`MEMBER`) và `destiny-qa-auditor` (`INDEPENDENT_AUDITOR`).
+- **Bộ nhớ riêng:** `C:\Users\INFOASIA\.gemini\config\team_memory\agents\destiny-chart-engineer\MEMORY.md`
 - **Bàn giao cuối ca (4 dòng):** `[STATUS: PASS/FAIL]` · `[EVIDENCE: đường dẫn facts_*.json, 01_Ho_So_Goc, HTML + Exit code 0]` · `[HANDOFF_TO: destiny-tuvi-battu-master & destiny-numerology-advisor]` · `[LESSON: ...]`

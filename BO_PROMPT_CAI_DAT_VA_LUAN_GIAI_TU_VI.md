@@ -72,3 +72,18 @@ Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) lập lá số và luận
   + Con 2: Họ tên [...] | Giới tính [...] | Ngày sinh [... — Dương/Âm lịch] | Giờ sinh [...]
 - Năm muốn xem vận hạn: [2026]
 ```
+
+---
+
+## PROMPT 4 — Xem Phong Thủy Dương Trạch 64 Cục & Kinh Dịch Thiên Kỷ (Thầy Nghê Hải Hạ)
+
+```text
+Kích hoạt Subagent `destiny-fengshui-iching-master` và skill `phong-thuy-thien-ky-nghe-hai-ha` (Team 16 — hệ Thiên Kỷ Thầy Nghê Hải Hạ).
+Hãy hỏi tôi nhập đủ 4 dữ kiện thực tế trước khi luận (cấm đoán mò hướng nhà):
+1. Hướng Bắc thực tế đo bằng la bàn trên mặt bằng nhà / căn hộ (hoặc gửi ảnh sơ đồ mặt bằng có mũi tên hướng Bắc).
+2. Vị trí hiện tại của Phòng ngủ từng thành viên, Bếp, Phòng khách, Nhà vệ sinh (WC) và Cửa chính.
+3. Danh sách vai vế các thành viên đang sống trong nhà (Cha, Mẹ, Trưởng nam/nữ, Thứ nam/nữ, Út nam/nữ, tuổi / tình trạng hôn nhân).
+4. (Tùy chọn) Kèm thông tin ngày giờ sinh nếu muốn kết hợp lá số Tử Vi (`destiny_pipeline.py`) để tìm hướng bàn học Hóa Khoa, hướng bàn kinh doanh Hóa Lộc và hóa giải 1/3 hung vận bằng Dương Trạch.
+
+Sau khi đủ dữ kiện: áp lưới Cửu Cung Hậu Thiên Bát Quái 8 phương vị, lập Quẻ 64 Cục Dương Trạch cho từng thành viên, chỉ rõ lỗi bếp/WC/phòng khách (nếu có) và đề xuất phương án chỉnh sửa khả thi nhất (ít tốn kém ưu tiên trước, rà soát sau 3 tháng).
+```
