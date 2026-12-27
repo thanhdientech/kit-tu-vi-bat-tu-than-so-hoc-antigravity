@@ -151,10 +151,10 @@ Sau khi thêm hoặc sửa bất kỳ file nào trong `skills/`:
    ```
    - Kết quả đạt chuẩn khi Skill vừa nạp nằm trong **Top 1–2 (`score >= 0.65`)** và trỏ đúng vào file con `references/...` kèm dòng `L_start..L_end`.
 2. **Quy tắc phân luồng khi muốn đồng bộ sang Javis OS (Tuyệt đối không trộn lẫn 2 hệ thống):**
-   - **Nếu là Skill phục vụ Làm Phim, Video AI, Xây Kênh YouTube/TikTok/FB, Nuôi Nick, OPC cá nhân:**
-     - Chỉ đồng bộ vào **Tomi Local** (`%JAVIS_BRAIN_DIR%\brains\Brain Default\skills` & `E:\DIEN APP\Tomi_ai_agent\brains\Brain Default\skills`) và **Server 29 Tomi (`:7777`)** (`/home/infoasia/javis-os/brains_dien/Brain Default/skills`).
-   - **Nếu là Skill phục vụ ERP SAP B1, Boyum Beas, Kế toán – Thuế doanh nghiệp InfoAsia:**
-     - Đồng bộ riêng theo luồng **InfoAsia (`:7778`)** (`/home/infoasia/javis-os/brains_infoasia/Brain Default/skills`) khi có yêu cầu rõ ràng.
+   - **Nếu là Skill phục vụ Làm Phim, Video AI, Xây Kênh YouTube/TikTok/FB, OPC cá nhân:**
+     - Chỉ đồng bộ vào **Instance Cá Nhân Local** (`%JAVIS_BRAIN_DIR%\brains\Brain Default\skills` & `<WORKSPACE_DIR>\javis_personal\brains\Brain Default\skills`) và **Server Instance 1 (`:7777`)** (`<VPS_JAVIS_DIR>/brains_personal/Brain Default/skills`).
+   - **Nếu là Skill phục vụ ERP SAP B1, Boyum Beas, Kế toán – Thuế doanh nghiệp:**
+     - Đồng bộ riêng theo luồng **Instance Doanh Nghiệp (`:7778`)** (`<VPS_JAVIS_DIR>/brains_enterprise/Brain Default/skills`) khi có yêu cầu rõ ràng.
 
 ---
 

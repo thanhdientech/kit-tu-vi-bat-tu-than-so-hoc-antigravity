@@ -4,7 +4,7 @@ Toàn bộ 5 thành viên (`destiny-chart-engineer`, `destiny-tuvi-battu-master`
 
 1. **Cấm Tuyệt Đối LLM Tự Nhẩm Lịch / An Sao / Cộng Số (`Deterministic Engine Lock`):**
    - Cấm tự đổi Dương lịch ↔ Âm lịch, cấm tự nhẩm Can Chi, Cục số, vị trí sao hay cộng tổng Thần Số Học bằng trí nhớ LLM.
-   - Mọi ca luận giải bắt buộc chạy trước động cơ Python tất định `skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py` (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips) bằng Python313 (`C:\Users\INFOASIA\AppData\Local\Programs\Python\Python313\python.exe`) để xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và Tinh bàn HTML làm **Nguồn Sự Thật Duy Nhất**.
+   - Mọi ca luận giải bắt buộc chạy trước động cơ Python tất định `skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py` (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips) bằng Python313 (`python`) để xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và Tinh bàn HTML làm **Nguồn Sự Thật Duy Nhất**.
 2. **Hard Stop Khi Thiếu 4 Dữ Kiện Cứng (`Chốt 1B`):**
    - Phải có đủ **Họ tên khai sinh có dấu**, **Giới tính**, **Ngày-Tháng-Năm sinh Dương lịch**, và **Giờ-Phút sinh**.
    - Nếu thiếu giờ sinh: CHỈ được chạy Thần Số Học và 3 trụ Năm–Tháng–Ngày của Bát Tự; tuyệt đối không tự bịa giờ sinh để lập lá số Tử Vi.
@@ -18,3 +18,15 @@ Toàn bộ 5 thành viên (`destiny-chart-engineer`, `destiny-tuvi-battu-master`
 6. **Chuẩn Phong Thủy Dương Trạch & Kinh Dịch Thiên Kỷ (`Nghê Hải Hạ — 2/3 > 1/3`):**
    - Khi xem Phong Thủy Dương Trạch (*Địa Mạch Đạo* — 64 Cục Hậu Thiên Bát Quái), bắt buộc có **mặt bằng nhà + hướng Bắc la bàn thật + vai vế từng thành viên** (Hard Stop, cấm đoán mò hướng nhà); khi bấm Tiểu Lục Nhâm theo thời gian thực phải đổi lịch Âm bằng Python `lunar_python`, không tự nhẩm.
    - Mọi luận giải Tử Vi Thiên Kỷ, Dương Trạch hay Kinh Dịch 64 Quẻ đều trình bày khách quan, ưu tiên giải pháp cải thiện khả thi (`Dương Trạch + Nhân sự = 2/3 > Thiên mệnh 1/3`), cấm hù dọa mê tín.
+7. **Khóa 1 Hệ Phái Chủ Đạo — Cấm Trộn Sao Nam/Bắc Phái (`Zero Duplicate-Star Mixing`):**
+   - Khi đối chiếu song song ảnh lá số Nam phái (`tuvi.vn`) và động cơ Bắc phái (`iztro-py`), bắt buộc chốt rõ 1 hệ phái làm bảng 12 cung chính và tách các điểm khác biệt học phái (*Chủ Mệnh, Hỏa/Linh Tinh, Thiên Quý, Phi Liêm, Giải Thần, Lai Nhân Cung Tý/Sửu*) sang mục ghi chú riêng — **TUYỆT ĐỐI CẤM** gộp sao của 2 phái vào chung 1 bảng khiến 1 sao tọa thủ xuất hiện ở `>= 2` cung.
+8. **Khóa Bảng Sự Thật Gia Đình & Niên Vận 20 Năm Từ Python (`Family Master Lock`):**
+   - Khi lập hồ sơ từ 2 thành viên trở lên, bắt buộc chạy `destiny_pipeline.py` V2 (`--input` + `--years 20`) để sinh `00_BANG_SU_THAT_GIA_DINH_TOOL.md` và `family_facts_master.json`.
+   - Khi viết File 04 (Bát Tự tương tác), File 05 (Vận hạn từng năm) và File 06 (Quan hệ gia đình), bắt buộc lấy trực tiếp từ file Python sinh ra — cấm tuyệt đối tự nhớ lại giờ sinh, Tứ Trụ, Cung Mệnh hay cộng tay Năm Cá Nhân/Tuổi mụ; sau cùng chạy `qa_dossier_auditor.py` V3 đạt **`Exit code 0`**.
+9. **Chuẩn Lưu Niên Trọn Đời 90 Năm Chia 9 Thập Kỷ (`Lifetime 90-Year Deterministic Lock`):**
+   - Mọi bộ hồ sơ toàn diện bắt buộc chạy `lifetime_90y_engine.py` sinh đủ **90 năm từ năm sinh (`birth_year` → `birth_year + 89`, `1.080` tháng/người)**, chia gọn thành **9 thư mục Thập kỷ (`01_Thap_Ky_...` → `09_Thap_Ky_...`)**, mỗi năm là **1 tệp `.md` riêng** có đủ 12 tháng, ảnh mũi tên cung Lưu Thái Tuế, **Hộp Đối Chiếu Quá Khứ** (với các năm trước hiện tại) hoặc **Tư Vấn Hành Động Cho Từng Sự Kiện** (với hiện tại & tương lai) và dữ liệu `lifetime_90y_*.json` cho QA.
+10. **Chuẩn Bằng Chứng Ảnh Mũi Tên & Trích Dẫn Cổ Thư Quyển/Chương/Mục (`Visual Proof & Zero-Fake-Page Citations`):**
+    - Mọi cung trong File `03` và mọi năm trong `Luu_Nien_90_Nam/` bắt buộc đính kèm ảnh chụp tinh bàn có **mũi tên đỏ** (`generate_palace_screenshots.py`, `> 10KB`) và đủ bộ 3 khối **`Dẫn chứng (Sách · Quyển/Chương/Mục chuẩn theo references/08)` · `Kết luận cho người xem` · `Tư vấn phải làm gì`** — tuyệt đối cấm bịa số trang ảo của ấn bản không cầm trên tay.
+11. **Chuẩn Xuất Bản 100% MD → PDF & Kiểm Toán Độc Lập V3.0 (`100% MD-to-PDF & Visual QA Gate`):**
+    - MỌI tệp `.md` trong bộ hồ sơ (Gia đình, `00`–`09`, cuốn Trọn Bộ, và toàn bộ `Luu_Nien_90_Nam/`) bắt buộc được xuất ra tệp `.pdf` tương ứng qua `export_dossier_pdf.py` V3.0.
+    - Trước khi bàn giao bắt buộc qua `destiny-qa-auditor` chạy `qa_dossier_auditor.py --strict-clean --require-90y --require-pdf` đạt **`Exit code 0`** và render/mở soi mắt thật trang PDF mẫu bằng `read_file`.

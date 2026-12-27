@@ -1,6 +1,6 @@
 # 🐍 PYTHON ENVIRONMENT — QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC BỎ QUA)
 
-> **NGUYÊN NHÂN:** Máy anh INFOASIA có 2 Python song song:
+> **NGUYÊN NHÂN:** Máy Windows cài Antigravity có 2 Python song song:
 > - `python` / `python.exe` trần → trỏ vào **uv-managed Python** do Antigravity quản lý → BỊ KHÓA `externally-managed-environment` → **CẤM dùng pip install**
 > - `python` → Python gốc Windows → **CÓ ĐẦY ĐỦ THƯ VIỆN SAP/SQL**
 

@@ -14,11 +14,13 @@ Thực hiện tuần tự từng bước và báo kết quả thực tế (Exit 
 1. Kiểm tra máy đã có Python (3.11–3.13) và Git chưa; nếu thiếu thì hướng dẫn rõ link tải để tôi cài.
 2. Nếu thư mục hiện tại chưa có file `CAI_DAT_1_CLICK_WINDOWS.bat` thì chạy `git clone https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git` (repo công khai, tải thẳng không cần đăng nhập).
 3. Sao chép cấu hình vào `%USERPROFILE%\.gemini\config\` (tương đương chạy `CAI_DAT_1_CLICK_WINDOWS.bat` — gộp thêm an toàn, không xóa các Team/Skill khác tôi đang có).
-4. Cài đầy đủ thư viện Python trong `requirements.txt` (đặc biệt đảm bảo cài thành công `iztro-py` và `lunar-python`).
+4. Cài đầy đủ thư viện Python trong `requirements.txt` (gồm `iztro-py`, `lunar_python`, `playwright`, `markdown`, `PyMuPDF`) và chạy `python -m playwright install chromium` để phục vụ chụp ảnh lá số mũi tên & xuất PDF A4.
 5. Chạy `python "%USERPROFILE%\.gemini\config\scripts\setup_portable_antigravity.py"` để đăng ký MCP `agy-skill-hub`, 2 Hooks và dựng chỉ mục tìm kiếm FTS5.
 6. Chạy lệnh kiểm thử thực tế:
    `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py" --help`
-   Xác nhận `Exit code 0` rồi báo tôi mở lại Google Antigravity và sẵn sàng nhập thông tin lập lá số!
+   `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\lifetime_90y_engine.py" --help`
+   `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\qa_dossier_auditor.py" --help`
+   Xác nhận tất cả đạt `Exit code 0` rồi báo tôi mở lại Google Antigravity và sẵn sàng nhập thông tin lập lá số!
 ```
 
 ---
@@ -48,14 +50,18 @@ Sau khi tôi cung cấp (hoặc hỏi gộp rõ ràng ngay trong bảng hỏi), 
 1. **Xử lý ngày Âm lịch tuyệt đối chính xác:** Nếu người dùng nhập ngày **Âm lịch**, BẮT BUỘC chạy Python dùng thư viện `lunar_python` (`Lunar.fromYmd(nam, thang, ngay).getSolar()`) để đổi sang **Dương lịch** (cấm tự nhẩm!), in rõ ngày Dương lịch đã quy đổi để người dùng xác nhận khớp 100% trước khi lập lá số.
 2. **Xử lý trường hợp thiếu giờ sinh:** Nếu đương số không nhớ giờ sinh, CHỈ chạy Thần Số Học + 3 trụ Năm–Tháng–Ngày của Bát Tự; tuyệt đối KHÔNG tự bịa giờ sinh để lập lá số Tử Vi.
 3. **Chạy động cơ tất định bắt buộc (`Exit code 0`):**
-   - Xem **1 người:** Chạy `destiny_pipeline.py --name ... --dob YYYY-MM-DD --time HH:MM --gender ... --output-dir ...` xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và **Tinh bàn HTML 12 cung**.
-   - Xem **Gia đình (>= 2 người):** Lưu file JSON danh sách thành viên và chạy `destiny_pipeline.py --input profiles.json --output-dir ... --group-by-member` xuất đủ `facts_*.json` & Tinh bàn HTML cho từng người.
-4. **Luận giải chuyên sâu SOP V3.0 (bám sát `facts_*.json` 100%):**
-   - Tử Vi Đẩu Số: tách rạch ròi 3 tầng sao (**Sao Tọa Thủ** ≠ **Xung Chiếu / Tam Hợp Hội Chiếu** ≠ **Giáp Cung**), Tứ Hóa, Lai Nhân Cung, Đại Vận & Tiểu Hạn.
+   - Xem **1 người:** Chạy `destiny_pipeline.py --name ... --dob YYYY-MM-DD --time HH:MM --gender ... --birthplace ... --output-dir ... --years 20` xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và **Tinh bàn HTML 12 cung**.
+   - Xem **Gia đình (>= 2 người):** Lưu file JSON danh sách thành viên và chạy `destiny_pipeline.py --input profiles.json --output-dir ... --years 20 --group-by-member` xuất đủ `facts_*.json`, `family_facts_master.json`, `00_BANG_SU_THAT_GIA_DINH_TOOL.md` & Tinh bàn HTML cho từng người.
+   - Chạy `generate_palace_screenshots.py --dossier-dir ...` chụp 16 ảnh tinh bàn & mũi tên đỏ chỉ thẳng vào từng cung.
+   - Chạy `lifetime_90y_engine.py --dossier-dir ... --span-years 90` sinh trọn đời 90 năm từ năm sinh (chia 9 thập kỷ, mỗi năm 1 file `.md` đủ 12 tháng, ảnh mũi tên cung Lưu Thái Tuế, Hộp Đối Chiếu Quá Khứ / Tư Vấn Sự Kiện Tương Lai & trích dẫn Sách/Chương/Mục).
+4. **Luận giải chuyên sâu SOP V3.0 (bám sát `facts_*.json` & `family_facts_master.json` 100% — khóa cứng 1 hệ phái chống trùng sao):**
+   - Tử Vi Đẩu Số: tách rạch ròi 3 tầng sao (**Sao Tọa Thủ** ≠ **Xung Chiếu / Tam Hợp Hội Chiếu** ≠ **Giáp Cung**), nhúng ảnh mũi tên đỏ từng cung trong File `03`, ghi chú đối chiếu Nam phái tách riêng.
    - Bát Tự 24 Tiết Khí: định rõ **Dụng Thần – Hỷ Thần – Kỵ Thần** từ Lệnh Tháng Tiết khí.
    - Thần Số Học Song Hệ: 18 chỉ số Pythagoras + Biểu đồ 3×3 Phillips + 4 Đỉnh Kim Tự Tháp + Năm Cá Nhân.
-   - Xuất đủ bộ **10 file Mệnh Thư SOP V3.0 (`00`..`09`)** cho từng người; nếu có gia đình, bổ sung chuyên đề **Hôn phối – Con cái – Mối liên quan tương sinh/tương khắc & Niên vận chung**.
-5. **QA Độc Lập 13 Bước Bắt Buộc:** Chạy `qa_dossier_auditor.py --dossier-dir ... --facts-dir ...` đạt `Exit code 0`, kiểm tra Tinh bàn HTML và in Scorecard iFixAi Grade A/B trước khi bàn giao.
+   - Mọi phần luận giải từ File `00` đến `09` bắt buộc có đủ 3 khối: **Dẫn chứng (Dữ kiện & Sách/Quyển/Chương/Mục theo `references/08`, cấm bịa số trang ảo)** · **Kết luận cho người xem** · **Tư vấn phải làm gì**.
+5. **Xuất 100% PDF & QA Độc Lập 15 Bước V3.0 Bắt Buộc:**
+   - Chạy `export_dossier_pdf.py --dossier-dir ... --workers 4` xuất 100% tệp `.md` sang `.pdf` A4 (kèm cuốn Gộp Trọn Bộ có bìa).
+   - Chạy `qa_dossier_auditor.py --dossier-dir ... --facts-dir ... --strict-clean --require-90y --require-pdf` đạt `Exit code 0`, soi mắt thật trang PDF mẫu bằng `read_file` và in Scorecard iFixAi Grade A trước khi bàn giao.
 ```
 
 ---

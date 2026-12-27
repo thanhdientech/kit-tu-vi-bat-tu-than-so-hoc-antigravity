@@ -28,8 +28,12 @@ group: "Huyền Học & Khai Vấn"
 
 | Hạng Mục Thực Thi | Tệp Công Cụ / Tham Chiếu | Chức Năng Cốt Lõi |
 | :--- | :--- | :--- |
-| **Động cơ An Sao, Bát Tự & Thần Số Học** | [`scripts/destiny_pipeline.py`](./scripts/destiny_pipeline.py) | Chạy Offline (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips): xuất `01_Ho_So_Goc_*_TOOL.md`, `Ban_Do_La_So_*_TOOL.html` & `facts_*.json`. |
-| **Trình Kiểm Toán Độc Lập 13 Bước** | [`scripts/qa_dossier_auditor.py`](./scripts/qa_dossier_auditor.py) | Đối chiếu tự động toàn bộ file `.md` với `facts_*.json` (Âm Dương, Cục số, Trụ Tháng Tiết Khí, Đường Đời, Năm Cá Nhân, cấm `0%`, Mệnh Thư `>= 3,000` từ). |
+| **Động cơ An Sao, Bát Tự & Thần Số Học** | [`scripts/destiny_pipeline.py`](./scripts/destiny_pipeline.py) | Chạy Offline (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips): xuất `01_Ho_So_Goc_*_TOOL.md`, `Ban_Do_La_So_*_TOOL.html`, `facts_*.json` & `family_facts_master.json`. |
+| **Chụp Ảnh Minh Chứng 14 Cung Mũi Tên** | [`scripts/generate_palace_screenshots.py`](./scripts/generate_palace_screenshots.py) | Chụp 16 ảnh PNG sắc nét/người (`00_Tinh_Ban_Bac_Phai_iztro.png`, lá số Nam phái, và 14 ảnh mũi tên đỏ chỉ từng cung + tia Tam Phương Tứ Chính). |
+| **Động Cơ Lưu Niên Trọn Đời 90 Năm (V3.0)** | [`scripts/lifetime_90y_engine.py`](./scripts/lifetime_90y_engine.py) | Sinh `lifetime_90y_*.json` + 9 thập kỷ (`90` tệp năm riêng × 12 tháng = `1.080` tháng/người) kèm ảnh mũi tên cung Lưu Thái Tuế, Hộp Đối Chiếu Quá Khứ, Tư Vấn Sự Kiện & trích dẫn Sách/Chương/Mục. |
+| **Xuất PDF 100% Tệp Markdown (V3.0)** | [`scripts/export_dossier_pdf.py`](./scripts/export_dossier_pdf.py) | Xuất PDF A4 đa tiến trình cho **100% tệp `.md`** (Gia đình, 10 tệp lõi, 4 cuốn Gộp Trọn Bộ có bìa, và toàn bộ 90 tệp năm + 9 thập kỷ + mục lục 90 năm). |
+| **Trình Kiểm Toán Độc Lập 15 Bước (V3.0)** | [`scripts/qa_dossier_auditor.py`](./scripts/qa_dossier_auditor.py) | Đối chiếu tự động 100% tệp lõi + 90 năm với JSON Ground Truth, quét trùng sao 12 cung, kiểm toán chéo gia đình, xác minh 100% MD↔PDF bằng `fitz` & `--strict-clean`. |
+| **Danh Mục Trích Dẫn Cổ Thư & Chương Mục** | [`references/08-danh-muc-trich-dan-co-thu-va-toa-do-chuong-muc.md`](./references/08-danh-muc-trich-dan-co-thu-va-toa-do-chuong-muc.md) | Bảng tra tọa độ Quyển/Chương/Mục chuẩn xác cho 12 nhóm luận giải (cấm bịa số trang ảo) & quy chuẩn nhúng ảnh minh chứng. |
 | **Mẫu Dữ Liệu Đầu Vào Chuẩn JSON** | [`examples/sample_profiles.json`](./examples/sample_profiles.json) | Khung JSON mẫu ẩn danh cho chế độ chạy 1 người hoặc chạy hàng loạt cho cả gia đình / đội nhóm. |
 | **SOP V3.0: Kiến Trúc 10 File & Quy Tắc** | [`references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md`](./references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md) | 6 nguyên tắc bất biến, cấu trúc chi tiết 10 tệp hồ sơ cá nhân (`00`..`09`), phân tầng Người lớn vs Trẻ nhỏ & mẫu Prompt chuyên sâu. |
 | **Chuyên Đề 7 Đại Họa, Hôn Phối & Căn Tu** | [`references/02-chuyen-de-7-dai-hoa-sinh-mang-va-hon-phoi-can-tu.md`](./references/02-chuyen-de-7-dai-hoa-sinh-mang-va-hon-phoi-can-tu.md) | Ma trận thẩm định 7 đại họa sinh mạng + Bộ sao cứu giải; Hôn phối, Bạn làm ăn, Kim Lâu/Hoang Ốc/Tam Tai & Thẩm tra Căn tu tâm linh. |
@@ -61,8 +65,17 @@ group: "Huyền Học & Khai Vấn"
 - Nếu người dùng hỏi nhanh / xem lá số tóm tắt: Xuất bảng Tinh bàn + Tứ Trụ + Thần Số Học kèm luận giải cốt lõi và tọa độ Cổ thư.
 - Nếu người dùng yêu cầu **Hồ sơ Toàn diện SOP V3.0**: Viết cuốn chiếu từng thành viên đủ **10 tệp `.md`** (`00`..`09`) theo đặc tả tại [`references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md`](./references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md) + **2 tệp Chuyên đề Trung tâm** (nếu làm cho gia đình) theo [`references/02-chuyen-de-7-dai-hoa-sinh-mang-va-hon-phoi-can-tu.md`](./references/02-chuyen-de-7-dai-hoa-sinh-mang-va-hon-phoi-can-tu.md).
 
-### Bước 4 — Kiểm Toán Độc Lập Bằng CLI (`Exit code 0`)
-- Chạy trình kiểm toán độc lập để bắt sạch mọi sai lệch số liệu trước khi bàn giao:
+### Bước 4 — Sinh Ảnh Minh Chứng 14 Cung, Trọn Đời 90 Năm & Xuất 100% PDF (`V3.0`)
+```powershell
+$PY = "python"
+$SK = "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts"
+& $PY "$SK\generate_palace_screenshots.py" --dossier-dir "<thu_muc_xuat>"
+& $PY "$SK\lifetime_90y_engine.py" --dossier-dir "<thu_muc_xuat>" --current-year 2026 --span-years 90
+& $PY "$SK\export_dossier_pdf.py" --dossier-dir "<thu_muc_xuat>" --workers 4
+```
+
+### Bước 5 — Kiểm Toán Độc Lập V3.0 (`Exit code 0` + Soi Mắt Thật PDF/Ảnh)
+- Chạy trình kiểm toán độc lập xác minh `0` lỗi số liệu, `0` trùng sao, đủ `90/90` năm × `12` tháng, đủ `100%` MD↔PDF và sạch bản xuất bản:
   ```powershell
-  python "$HOME/.gemini/config/skills/tu-vi-bat-tu-than-so-hoc/scripts/qa_dossier_auditor.py" --dossier-dir "<thu_muc_xuat>" --facts-dir "<thu_muc_chua_facts_json>"
+  & $PY "$SK\qa_dossier_auditor.py" --dossier-dir "<thu_muc_xuat>" --facts-dir "<thu_muc_xuat>" --strict-clean --require-90y --require-pdf
   ```

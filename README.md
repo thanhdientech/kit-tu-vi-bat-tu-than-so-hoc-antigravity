@@ -1,7 +1,7 @@
 # Bộ Công Cụ Chiêm Tinh & Phong Thủy AI: Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học • Thiên Kỷ Nghê Hải Hạ
 
-> **Bộ công cụ học viên chính thức từ THANH ĐIỀN ACADEMY (`kit-tu-vi-bat-tu-than-so-hoc-antigravity`)**
-> Repo Git độc lập Team 16 (5 Subagents): Động cơ tất định 100% Offline chống AI tự nhẩm sao/lịch, tách 3 tầng sao Tử Vi, cắt trụ Tháng 24 Tiết Khí, 18 chỉ số Pythagoras + Biểu đồ 3x3 Phillips, tích hợp trọn bộ **Thiên Kỷ — Thầy Nghê Hải Hạ** (*Thiên Cơ Đạo* Tử Vi & Tạng Phủ, *Địa Mạch Đạo* Phong Thủy Dương Trạch 64 Cục, *Nhân Gian Đạo* Kinh Dịch 64 Quẻ + Tam Tài + Tiểu Lục Nhâm), xuất hồ sơ SOP V3.0, Tinh bàn HTML 12 cung & QA độc lập 13 bước.
+> **Bộ công cụ học viên chính thức từ THANH ĐIỀN ACADEMY (`kit-tu-vi-bat-tu-than-so-hoc-antigravity` — Chuẩn V3.0)**
+> Repo Git độc lập Team 16 (5 Subagents): Động cơ tất định 100% Offline chống AI tự nhẩm sao/lịch, **khóa cứng 1 hệ phái chống trùng sao Nam/Bắc phái**, tách 3 tầng sao Tử Vi, cắt trụ Tháng 24 Tiết Khí, 18 chỉ số Pythagoras + Biểu đồ 3x3 Phillips, tích hợp trọn bộ **Thiên Kỷ — Thầy Nghê Hải Hạ** (*Thiên Cơ Đạo*, *Địa Mạch Đạo* Dương Trạch 64 Cục, *Nhân Gian Đạo* Kinh Dịch 64 Quẻ + Tam Tài + Tiểu Lục Nhâm), **Bảng Sự Thật Gia Đình Dùng Chung**, **chụp 16 ảnh tinh bàn mũi tên đỏ từng cung**, **Lưu Niên Trọn Đời 90 Năm × 12 tháng (chia 9 thập kỷ, có Hộp Đối Chiếu Quá Khứ & Tư Vấn Sự Kiện Tương Lai)**, **trích dẫn cổ thư Quyển/Chương/Mục chuẩn**, **xuất 100% tệp `.md` sang PDF A4** & **QA độc lập V3.0 (15 bước)**.
 
 ## Khóa Học Áp Dụng
 - **Bộ Công Cụ Độc Lập Team 16 — Luận Giải Tử Vi Đẩu Số (iztro-py), Bát Tự Tứ Trụ 24 Tiết Khí (lunar_python), Thần Số Học Pythagoras/Phillips & Phong Thủy Dương Trạch • Kinh Dịch Thiên Kỷ Nghê Hải Hạ**
@@ -40,12 +40,12 @@
 
 ### 1. Prompt giao Agent tự cài repo này trên máy mới
 ```text
-Hãy giúp tôi cài đặt trọn bộ công cụ Chiêm tinh AI (Team 16) từ repo `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git`: kiểm tra Python 3.11-3.13 & Git, clone repo (hoặc dùng thư mục hiện tại), cài vào `%USERPROFILE%\.gemini\config\` (giữ nguyên các Team/Skill khác đang có), cài `requirements.txt` (`iztro-py`, `lunar-python`), chạy `setup_portable_antigravity.py` và chạy test `destiny_pipeline.py --help` đạt Exit code 0 rồi báo sẵn sàng.
+Hãy giúp tôi cài đặt trọn bộ công cụ Chiêm tinh AI (Team 16 V3.0) từ repo `https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git`: kiểm tra Python 3.11-3.13 & Git, clone repo (hoặc dùng thư mục hiện tại), cài vào `%USERPROFILE%\.gemini\config\` (giữ nguyên các Team/Skill khác đang có), cài `requirements.txt` (`iztro-py`, `lunar_python`, `playwright`, `markdown`, `PyMuPDF`) + `python -m playwright install chromium`, chạy `setup_portable_antigravity.py` và chạy test `destiny_pipeline.py --help` + `lifetime_90y_engine.py --help` + `qa_dossier_auditor.py --help` đạt Exit code 0 rồi báo sẵn sàng.
 ```
 
-### 2. Prompt phân tích & luận giải đầu vào (Hỏi Dương/Âm lịch + Gia đình nếu có)
+### 2. Prompt phân tích & luận giải đầu vào Chuẩn V3.0 (Hỏi Dương/Âm lịch + Gia đình + 90 năm + Ảnh mũi tên + 100% PDF)
 ```text
-Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) theo chuẩn SOP V3.0 (cấm AI tự nhẩm lịch/an sao). Hãy hỏi tôi nhập đủ: (1) Họ tên có dấu, (2) Giới tính, (3) Ngày-Tháng-Năm sinh (Dương lịch hoặc Âm lịch — nếu Âm lịch bắt buộc dùng `lunar_python` quy đổi sang Dương lịch xác nhận lại), (4) Giờ sinh. Sau đó hỏi tiếp xem tôi có muốn nhập thêm thông tin Vợ/Chồng và Các con để đối chiếu mối liên quan trong gia đình hay không (nếu không có thì chỉ lập và luận giải chuyên sâu cho 1 người). Đủ dữ liệu mới chạy `destiny_pipeline.py` xuất `facts_*.json` + Tinh bàn HTML 12 cung, viết luận giải chuyên sâu SOP V3.0 và kiểm toán bằng `qa_dossier_auditor.py` đạt Exit code 0.
+Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) theo chuẩn SOP V3.0 (V3.0 Lifetime Edition — cấm AI tự nhẩm lịch/an sao, khóa 1 hệ phái chống trùng sao). Hãy hỏi tôi nhập đủ: (1) Họ tên có dấu, (2) Giới tính, (3) Ngày-Tháng-Năm sinh (Dương lịch hoặc Âm lịch — nếu Âm lịch bắt buộc dùng `lunar_python` quy đổi sang Dương lịch xác nhận lại), (4) Giờ sinh, (5) Nơi sinh. Sau đó hỏi tiếp xem tôi có muốn nhập thêm thông tin Vợ/Chồng và Các con để đối chiếu mối liên quan trong gia đình hay không. Đủ dữ liệu mới chạy lần lượt: `destiny_pipeline.py` (xuất `facts_*.json`, `family_facts_master.json`, Tinh bàn HTML), `generate_palace_screenshots.py` (chụp 16 ảnh mũi tên đỏ từng cung), viết đủ 10 file lõi SOP V3.0 (có Dẫn chứng Quyển/Chương/Mục + Kết luận + Tư vấn phải làm gì), chạy `lifetime_90y_engine.py` (90 năm trọn đời từ năm sinh chia 9 thập kỷ, mỗi năm đủ 12 tháng + Hộp Đối Chiếu Quá Khứ / Tư Vấn Sự Kiện Tương Lai), chạy `export_dossier_pdf.py` (xuất 100% `.md` → `.pdf` A4), và chạy kiểm toán độc lập `qa_dossier_auditor.py --strict-clean --require-90y --require-pdf` đạt Exit code 0 kèm soi mắt thật PDF mẫu trước khi bàn giao.
 ```
 
 ---

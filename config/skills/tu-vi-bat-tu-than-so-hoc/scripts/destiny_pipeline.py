@@ -640,16 +640,32 @@ def compute_tuvi(dob_str: str, time_str: str, gender_str: str, year_can_vi: str)
         palaces_by_chi[chi]["tam_hop"] = [_fmt_ref(tri1_chi), _fmt_ref(tri2_chi)]
         palaces_by_chi[chi]["giap_cung"] = [_fmt_ref(prev_chi), _fmt_ref(next_chi)]
 
+    # Đối chiếu Chủ Mệnh Nam Phái (theo Địa Chi năm sinh — tuvi.vn) & Lai Nhân Cung ứng viên Tý/Sửu
+    nam_phai_chu_menh_map = {
+        "Tý": "Tham Lang", "Sửu": "Cự Môn", "Dần": "Lộc Tồn", "Mão": "Văn Khúc",
+        "Thìn": "Liêm Trinh", "Tỵ": "Vũ Khúc", "Ngọ": "Phá Quân", "Mùi": "Vũ Khúc",
+        "Thân": "Liêm Trinh", "Dậu": "Văn Khúc", "Tuất": "Lộc Tồn", "Hợi": "Cự Môn",
+    }
+    lai_nhan_all_matches = [
+        f"{pal['name']} ({pal['can']} {chi})"
+        for chi, pal in palaces_by_chi.items()
+        if pal["can"] == year_can_vi
+    ]
+
     return {
+        "he_phai": "Bắc phái (iztro-py)",
         "am_duong": am_duong,
         "gio_chi_label": time_label,
         "cuc": tr_iztro_key(chart.five_elements_class),
         "chu_menh": tr_iztro_key(chart.soul),
+        "chu_menh_nam_phai_by_year_chi": nam_phai_chu_menh_map,
         "chu_than": tr_iztro_key(chart.body),
         "menh_chi": menh_chi,
+        "menh_can_chi": f"{palaces_by_chi.get(menh_chi, {}).get('can', '')} {menh_chi}".strip(),
         "than_chi": than_chi,
         "than_cu": f"{than_cung_name} ({than_chi})",
         "lai_nhan_cung": lai_nhan_cung,
+        "lai_nhan_all_can_matches": lai_nhan_all_matches,
         "chinh_menh": palaces_by_chi.get(menh_chi, {}).get("chinh_tinh", []),
         "chinh_than": palaces_by_chi.get(than_chi, {}).get("chinh_tinh", []),
         "palaces": palaces_by_chi,
@@ -693,10 +709,42 @@ def calc_hoang_oc(tuoi_mu: int) -> str:
     return HOANG_OC_NAMES[idx]
 
 
-def compute_10_year_almanac(lunar_birth_year: int, birth_year_chi: str, start_year: int) -> list[dict]:
+SI_HUA_BY_CAN = {
+    "Giáp": "Lộc: Liêm Trinh · Quyền: Phá Quân · Khoa: Vũ Khúc · Kỵ: Thái Dương",
+    "Ất": "Lộc: Thiên Cơ · Quyền: Thiên Lương · Khoa: Tử Vi · Kỵ: Thái Âm",
+    "Bính": "Lộc: Thiên Đồng · Quyền: Thiên Cơ · Khoa: Văn Xương · Kỵ: Liêm Trinh",
+    "Đinh": "Lộc: Thái Âm · Quyền: Thiên Đồng · Khoa: Thiên Cơ · Kỵ: Cự Môn",
+    "Mậu": "Lộc: Tham Lang · Quyền: Thái Âm · Khoa: Hữu Bật · Kỵ: Thiên Cơ",
+    "Kỷ": "Lộc: Vũ Khúc · Quyền: Tham Lang · Khoa: Thiên Lương · Kỵ: Văn Khúc",
+    "Canh": "Lộc: Thái Dương · Quyền: Vũ Khúc · Khoa: Thái Âm · Kỵ: Thiên Đồng",
+    "Tân": "Lộc: Cự Môn · Quyền: Thái Dương · Khoa: Văn Khúc · Kỵ: Văn Xương",
+    "Nhâm": "Lộc: Thiên Lương · Quyền: Tử Vi · Khoa: Tả Phù · Kỵ: Vũ Khúc",
+    "Quý": "Lộc: Phá Quân · Quyền: Cự Môn · Khoa: Thái Âm · Kỵ: Tham Lang",
+}
+
+
+def _reduce_1_to_9(n: int) -> int:
+    while n > 9:
+        n = sum(int(c) for c in str(n))
+    return n
+
+
+def compute_almanac(
+    lunar_birth_year: int,
+    birth_year_chi: str,
+    start_year: int,
+    dob_str: str = "",
+    num_years: int = 20,
+) -> list[dict]:
     rows = []
     gan_list = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
-    for yr in range(start_year, start_year + 10):
+    dob_dm = 0
+    if dob_str and "-" in dob_str:
+        parts = dob_str.split("-")
+        if len(parts) == 3:
+            dob_dm = _reduce_1_to_9(int(parts[2])) + _reduce_1_to_9(int(parts[1]))
+
+    for yr in range(start_year, start_year + num_years):
         idx60 = (yr - 1984) % 60
         yr_can = gan_list[idx60 % 10]
         yr_chi = ZHI_ORDER[idx60 % 12]
@@ -707,15 +755,22 @@ def compute_10_year_almanac(lunar_birth_year: int, birth_year_chi: str, start_ye
         kim_lau = KIM_LAU_MAP.get(rem9, "Không phạm Kim Lâu")
         hoang_oc = calc_hoang_oc(tuoi_mu)
         tam_tai = "Phạm Tam Tai" if yr_chi in TAM_TAI_RULES.get(birth_year_chi, ()) else "Không phạm"
+        py_val = _reduce_1_to_9(dob_dm + _reduce_1_to_9(yr)) if dob_dm else None
         rows.append({
             "nam": yr,
             "can_chi": f"{yr_can} {yr_chi}",
             "tuoi_mu": tuoi_mu,
+            "nam_ca_nhan": py_val,
+            "luu_tu_hoa": SI_HUA_BY_CAN.get(yr_can, ""),
             "kim_lau": kim_lau,
             "hoang_oc": hoang_oc,
             "tam_tai": tam_tai,
         })
     return rows
+
+
+def compute_10_year_almanac(lunar_birth_year: int, birth_year_chi: str, start_year: int) -> list[dict]:
+    return compute_almanac(lunar_birth_year, birth_year_chi, start_year, num_years=10)
 
 
 # ==============================================================================
@@ -727,7 +782,11 @@ def write_markdown_dossier(target: Path, bundle: dict) -> None:
     b = bundle["bazi"]
     tv = bundle["tuvi"]
     t = bundle["numerology"]
-    alm = bundle["almanac_10y"]
+    alm = bundle.get("almanac_20y") or bundle["almanac_10y"]
+    year_chi_vi = b["pillars"][0]["chi"]
+    chu_menh_np = tv.get("chu_menh_nam_phai_by_year_chi", {}).get(year_chi_vi, "")
+    lnc_matches = tv.get("lai_nhan_all_can_matches", [])
+    lnc_note = f" *(Các cung cùng Thiên Can năm sinh: {', '.join(lnc_matches)} — Bắc phái loại Tý/Sửu)*" if len(lnc_matches) > 1 else ""
 
     maj_menh = ", ".join(tv["chinh_menh"]) if tv["chinh_menh"] else "Vô chính diệu"
     maj_than = ", ".join(tv["chinh_than"]) if tv["chinh_than"] else "Vô chính diệu"
@@ -777,10 +836,11 @@ def write_markdown_dossier(target: Path, bundle: dict) -> None:
         "---",
         "",
         "## II. TINH BÀN TỬ VI ĐẨU SỐ 12 CUNG (TÁCH BẠCH 3 TẦNG SAO CHỐNG ẢO GIÁC)",
-        f"- **Cục số:** **{tv['cuc']}** | **Chủ Mệnh:** {tv['chu_menh']} | **Chủ Thân:** {tv['chu_than']}",
-        f"- **Cung Mệnh tọa thủ tại:** **{tv['menh_chi']}** ({maj_menh})",
+        f"- **Hệ phái động cơ:** **Bắc phái (`iztro-py`)** *(Khóa 1 hệ phái chủ đạo — CẤM gộp sao Nam phái `tuvi.vn` vào cùng 1 bảng gây trùng sao)*",
+        f"- **Cục số:** **{tv['cuc']}** | **Chủ Mệnh (Bắc phái):** {tv['chu_menh']} *(Nam phái theo chi năm {year_chi_vi}: {chu_menh_np})* | **Chủ Thân:** {tv['chu_than']}",
+        f"- **Cung Mệnh tọa thủ tại:** **{tv['menh_can_chi']}** ({maj_menh})",
         f"- **Cung Thân cư tại:** **{tv['than_cu']}** ({maj_than})",
-        f"- **Lai Nhân Cung (Gốc Nhân Quả Tiền Kiếp):** **{tv['lai_nhan_cung']}**",
+        f"- **Lai Nhân Cung (Gốc Nhân Quả Tiền Kiếp):** **{tv['lai_nhan_cung']}**{lnc_note}",
         "",
         "### 1. Bảng Tọa Thủ Trực Tiếp Tại 12 Cung",
         "| Địa Chi | Cung Chức | Can Chi | Đại Vận | Chính Tinh Tọa Thủ (Độ Sáng & Tứ Hóa) | Phụ Tinh & Tạp Tinh Tọa Thủ | Tràng Sinh |",
@@ -853,13 +913,14 @@ def write_markdown_dossier(target: Path, bundle: dict) -> None:
         "",
         "---",
         "",
-        f"## IV. BẢNG TRA CỨU NIÊN VẬN TRỌNG ĐẠI 10 NĂM ({t['target_year']} – {t['target_year']+9})",
-        "| Năm Dương | Can Chi Năm | Tuổi Mụ | Hạn Kim Lâu (Chia 9) | Hạn Hoang Ốc | Hạn Tam Tai |",
-        "| :---: | :---: | :---: | :--- | :--- | :---: |",
+        f"## IV. BẢNG TRA CỨU NIÊN VẬN TRỌNG ĐẠI {len(alm)} NĂM ({alm[0]['nam']} – {alm[-1]['nam']})",
+        "| Năm Dương | Can Chi | Tuổi Mụ | Năm Cá Nhân | Lưu Tứ Hóa Năm | Hạn Kim Lâu (Chia 9) | Hạn Hoang Ốc | Hạn Tam Tai |",
+        "| :---: | :---: | :---: | :---: | :--- | :--- | :--- | :---: |",
     ])
     for row in alm:
+        ncn_txt = f"Số {row['nam_ca_nhan']}" if row.get("nam_ca_nhan") else "—"
         lines.append(
-            f"| **{row['nam']}** | {row['can_chi']} | {row['tuoi_mu']} | {row['kim_lau']} | {row['hoang_oc']} | {row['tam_tai']} |"
+            f"| **{row['nam']}** | {row['can_chi']} | {row['tuoi_mu']} | {ncn_txt} | {row.get('luu_tu_hoa', '')} | {row['kim_lau']} | {row['hoang_oc']} | {row['tam_tai']} |"
         )
 
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -1072,7 +1133,7 @@ function selectPalace(chi) {{
 # 7. GIAO DIỆN DÒNG LỆNH (CLI) HỖ TRỢ ĐƠN LẺ & HÀNG LOẠT (GIA ĐÌNH / ĐỘI NHÓM)
 # ==============================================================================
 
-def process_profile(profile: dict, out_dir: Path, target_year: int) -> dict:
+def process_profile(profile: dict, out_dir: Path, target_year: int, num_years: int = 20) -> dict:
     ho_ten = profile["ho_ten"].strip()
     dob = profile["ngay_sinh_duong_lich"].strip()
     tob = profile["gio_sinh_duong_lich"].strip()
@@ -1083,8 +1144,10 @@ def process_profile(profile: dict, out_dir: Path, target_year: int) -> dict:
     year_can_vi = bazi_data["pillars"][0]["can"]
     year_chi_vi = bazi_data["pillars"][0]["chi"]
     tuvi_data = compute_tuvi(dob, tob, gender, year_can_vi)
+    # Lưu tên Chủ Mệnh Nam phái cụ thể của cá nhân
+    tuvi_data["chu_menh_nam_phai"] = tuvi_data.get("chu_menh_nam_phai_by_year_chi", {}).get(year_chi_vi, "")
     num_data = compute_numerology(ho_ten, dob, target_year=target_year)
-    almanac = compute_10_year_almanac(bazi_data["lunar_year"], year_chi_vi, target_year)
+    almanac_full = compute_almanac(bazi_data["lunar_year"], year_chi_vi, target_year, dob_str=dob, num_years=num_years)
 
     bundle = {
         "id": slug,
@@ -1098,7 +1161,8 @@ def process_profile(profile: dict, out_dir: Path, target_year: int) -> dict:
         "bazi": bazi_data,
         "tuvi": tuvi_data,
         "numerology": num_data,
-        "almanac_10y": almanac,
+        "almanac_10y": almanac_full[:10],
+        "almanac_20y": almanac_full,
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1117,9 +1181,68 @@ def process_profile(profile: dict, out_dir: Path, target_year: int) -> dict:
     return bundle
 
 
+def write_family_master(out_dir: Path, bundles: list[dict], target_year: int) -> None:
+    """Xuất Bảng Sự Thật Gia Đình Dùng Chung (JSON + MD) — AI CẤM tự gõ lại bảng thông số người thân."""
+    master_json = out_dir / "family_facts_master.json"
+    master_md = out_dir / "00_BANG_SU_THAT_GIA_DINH_TOOL.md"
+
+    summary = []
+    md_lines = [
+        "# BẢNG SỰ THẬT GIA ĐÌNH DÙNG CHUNG (GROUND TRUTH MASTER — PYTHON GENERATED)",
+        "> *Được xuất tự động 100% từ `destiny_pipeline.py` (`iztro-py` + `lunar_python` 24 Tiết Khí + `Pythagoras Dual-Engine`). Khi viết File 04 (Bát Tự tương tác) và File 06 (Quan hệ gia đình), BẮT BUỘC đối chiếu/sao chép đúng từng chữ từ bảng này — CẤM tự nhớ lại bằng trí nhớ LLM!*",
+        "",
+        f"| Họ và Tên | Ngày giờ sinh DL | Ngày ÂL | Âm/Dương · Nạp Âm · Cục | Tứ Trụ Bát Tự (24 Tiết Khí) | Mệnh · Thân · Lai Nhân Cung (Bắc phái) | Thần Số Học (ĐĐ / SM / LH / NC / NCN {target_year}) |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+
+    for bdl in bundles:
+        p = bdl["profile"]
+        bz = bdl["bazi"]
+        tv = bdl["tuvi"]
+        nm = bdl["numerology"]
+        maj_m = ", ".join(tv["chinh_menh"]) if tv["chinh_menh"] else "Vô chính diệu"
+        summary.append({
+            "id": bdl["id"],
+            "ho_ten": p["ho_ten"],
+            "dob": p["ngay_sinh_duong_lich"],
+            "tob": p["gio_sinh_duong_lich"],
+            "gio_chi": bz["pillars"][3]["chi"],
+            "am_duong": tv["am_duong"],
+            "nap_am": bz["nap_am_nam"],
+            "cuc": tv["cuc"],
+            "tu_tru": bz["tu_tru_full"],
+            "pillars": [pil["can_chi"] for pil in bz["pillars"]],
+            "nhat_chu": bz["nhat_chu"],
+            "menh_chi": tv["menh_chi"],
+            "menh_can_chi": tv.get("menh_can_chi", tv["menh_chi"]),
+            "than_cu": tv["than_cu"],
+            "lai_nhan_cung": tv["lai_nhan_cung"],
+            "lai_nhan_all_can_matches": tv.get("lai_nhan_all_can_matches", []),
+            "duong_doi": str(nm["duong_doi"]),
+            "su_menh": str(nm["su_menh"]),
+            "linh_hon": str(nm["linh_hon"]),
+            "nhan_cach": str(nm["nhan_cach"]),
+            "nam_ca_nhan": str(nm["nam_ca_nhan"]),
+            "target_year": target_year,
+        })
+        md_lines.append(
+            f"| **{p['ho_ten']}** | `{p['ngay_sinh_duong_lich']}` lúc `{p['gio_sinh_duong_lich']}` ({bz['pillars'][3]['can_chi']}) "
+            f"| {bz['lunar_date_vi']} | {tv['am_duong']} · {bz['nap_am_nam']} · **{tv['cuc']}** "
+            f"| **{bz['tu_tru_full']}** *(Nhật chủ: {bz['nhat_chu']})* "
+            f"| Mệnh **{tv.get('menh_can_chi', tv['menh_chi'])}** ({maj_m}) · Thân **{tv['than_cu']}** · LNC **{tv['lai_nhan_cung']}** "
+            f"| ĐĐ **{nm['duong_doi']}** · SM **{nm['su_menh']}** · LH **{nm['linh_hon']}** · NC **{nm['nhan_cach']}** · NCN {target_year} = **{nm['nam_ca_nhan']}** |"
+        )
+
+    master_json.write_text(json.dumps({"target_year": target_year, "members": summary}, ensure_ascii=False, indent=2), encoding="utf-8")
+    master_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    print(f"[OK] FAMILY MASTER GENERATED ({len(bundles)} thành viên):")
+    print(f"     -> MD:   {master_md}")
+    print(f"     -> JSON: {master_json}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Động cơ tính toán tất định Tử Vi Đẩu Số + Bát Tự 24 Tiết Khí + Thần Số Học Song Hệ"
+        description="Động cơ tính toán tất định Tử Vi Đẩu Số + Bát Tự 24 Tiết Khí + Thần Số Học Song Hệ (V2.0)"
     )
     parser.add_argument("--input", type=str, help="Đường dẫn file JSON danh sách hồ sơ đầu vào")
     parser.add_argument("--name", type=str, help="Họ và tên khai sinh đầy đủ có dấu (chế độ 1 người)")
@@ -1129,6 +1252,7 @@ def main() -> int:
     parser.add_argument("--birthplace", type=str, default="Việt Nam", help="Nơi sinh")
     parser.add_argument("--output-dir", type=str, required=True, help="Thư mục xuất kết quả")
     parser.add_argument("--target-year", type=int, default=datetime.now().year, help="Năm mục tiêu tính Năm Cá Nhân & Niên Vận")
+    parser.add_argument("--years", type=int, default=20, help="Số năm xuất bảng Niên Vận (mặc định 20 năm)")
     parser.add_argument("--group-by-member", action="store_true", help="Tạo thư mục con riêng cho từng thành viên chuẩn SOP V3.0")
 
     args = parser.parse_args()
@@ -1151,10 +1275,14 @@ def main() -> int:
     else:
         parser.error("Cần truyền --input <file.json> HOẶC truyền đủ --name và --dob.")
 
+    bundles = []
     for prof in profiles:
         slug = prof.get("id") or slugify_name(prof["ho_ten"])
         member_out = (out_dir / slug) if args.group_by_member else out_dir
-        process_profile(prof, member_out, args.target_year)
+        bundles.append(process_profile(prof, member_out, args.target_year, num_years=args.years))
+
+    if len(bundles) >= 2:
+        write_family_master(out_dir, bundles, args.target_year)
 
     return 0
 

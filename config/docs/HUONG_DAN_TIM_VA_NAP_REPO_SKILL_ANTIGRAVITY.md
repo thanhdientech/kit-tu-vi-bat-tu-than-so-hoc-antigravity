@@ -80,7 +80,7 @@ Mỗi lần `skill-repo-scout` kiểm tra xong sẽ tư vấn anh 1 trong 4 quy�
    & $PY -c "import sys; sys.path.insert(0, r'%USERPROFILE%\.gemini\config\scripts'); import agy_skill_engine; print(agy_skill_engine.get_engine().audit_report(force_rebuild=False)['sync'])"
    ```
 4. **Cách gỡ bỏ an toàn khi không dùng nữa:**
-   - Di chuyển thư mục skill sang `E:\DIEN APP\Antigravity_Config_Backup_20261119\` (không cần xóa vĩnh viễn) → chạy lại lệnh `audit_report(force_rebuild=True)` ở trên để dọn khỏi chỉ mục `agy_skill_index.db`.
+   - Di chuyển thư mục skill sang `<WORKSPACE_DIR>\Antigravity_Config_Backup_20261119\` (không cần xóa vĩnh viễn) → chạy lại lệnh `audit_report(force_rebuild=True)` ở trên để dọn khỏi chỉ mục `agy_skill_index.db`.
 
 ---
 

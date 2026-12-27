@@ -77,7 +77,7 @@ flowchart TD
 ├── mcp_config.json               ← Đăng ký các MCP Server (agy-skill-hub, javis, rea, craft-anything...)
 └── agy_skill_index.db            ← Chỉ mục SQLite WAL FTS5 + RRF (tìm skill/dòng < 10ms)
 ```
-*(Các file cũ/dư thừa đã được cất an toàn để tra cứu tại `E:\DIEN APP\Antigravity_Config_Backup_20261119\`.)*
+*(Các file cũ/dư thừa đã được cất an toàn để tra cứu tại `<WORKSPACE_DIR>\Antigravity_Config_Backup_20261119\`.)*
 
 ### 2.2. Danh bạ 14 Team chuẩn — Đường dẫn, Nhiệm vụ & Khi nào dùng
 
@@ -97,7 +97,7 @@ flowchart TD
 | **Team 12** | `team-youtube-factory` | `yt-niche-radar` | `yt-content-writer`, `yt-prompt-director`, `yt-omniflash-renderer` | `yt-production-qa` | **Nhà Máy YouTube Dài 16:9 Đa Ngách:** Quét ngách thật bằng `Tim Ngach` (`agent_cli.py`) + Cẩm nang A–Z 2026 → Kịch bản + SRT 8s → Prompt B2/B3/B5/B9 → Render OmniFlash (`.venv 3.12`) → QA SRT/YPP/`ffprobe`/6 Thumbnail. |
 | **Team 13** | `team-skill-curator` | `skill-repo-scout` | `skill-ingestor-builder` | `skill-security-qa` | **Săn, Check, Tư vấn & Nạp Repo Skill:** Tìm & so trùng repo GitHub → **Tư vấn 3 Ngăn chờ duyệt** → Quét mã độc/Prompt Injection cách ly → Chuẩn hóa Javis + dựng FTS5 → Test 3 câu search. *(Xem [HUONG_DAN_TIM_VA_NAP_REPO_SKILL_ANTIGRAVITY.md](./HUONG_DAN_TIM_VA_NAP_REPO_SKILL_ANTIGRAVITY.md)).* |
 | **Team 14** | `team-short-video-affiliate` | `short-channel-product-scout` | `short-script-storyboarder`, `short-kol-studio-producer` | `short-video-qa-auditor` | **Nhà Máy Video Ngắn 9:16 Facebook Reels & Shopee Affiliate:** Đối chiếu 13 Kênh Mẫu (`01`..`13`), quét SP Shopee thật (`:8600`), kịch bản KOL 6 phong cách, render chuyển động thật (`Veo/Muse/Three.js`) cắt Khung Vàng `0.0s→3.4s` & QA soi ảnh chống nhảy bước/biến hình. |
-| **Team 15** | `team-javisos-n8n` | `javis-architect-builder` | `javis-anti-hallucination-trainer`, `n8n-workflow-engineer` | `javis-n8n-qa-auditor` | **Build AI Agent JavisOS (Tomi `:7777` & InfoAsia `:7778` + Javis mới), Training Chống Bịa & n8n (`:5678/:5679`):** Chỉnh sửa/deploy an toàn lên VPS `42.29` giữ nguyên Logo/Name & Brain cách ly, đào tạo chống bịa 5 Chốt chặn + Bộ câu hỏi bẫy, xây Workflow n8n & QA độc lập 4 tầng. |
+| **Team 15** | `team-javisos-n8n` | `javis-architect-builder` | `javis-anti-hallucination-trainer`, `n8n-workflow-engineer` | `javis-n8n-qa-auditor` | **Build AI Agent JavisOS (đa bản cách ly + Javis mới), Training Chống Bịa & n8n (`:5678/:5679`):** Chỉnh sửa/deploy an toàn lên VPS giữ nguyên Logo/Name & Brain cách ly, đào tạo chống bịa 5 Chốt chặn + Bộ câu hỏi bẫy, xây Workflow n8n & QA độc lập 4 tầng. |
 
 *(Lưu ý: Trên máy cục bộ có thêm plugin riêng biệt `custom-local-plugin` thuộc nhóm nội bộ riêng, không đồng bộ lên bản Git Public. Bật/tắt độc lập từng Team trong mục **Customizations** của Antigravity App để tối ưu tốc độ & quota.)*
 
@@ -223,7 +223,7 @@ Sau đó mỗi lần cần chạy, anh chỉ cần gọi đúng 1 câu: *"Chạy
 ---
 
 ## 5. ĐỒNG BỘ GIT & CÀI SANG MÁY MỚI (1-CLICK)
-- **Đồng bộ bản sạch Public-Safe sang repo Git (`E:\DIEN APP\antigravity-hybrid-brain`):**
+- **Đồng bộ bản sạch Public-Safe sang repo Git (`<WORKSPACE_DIR>\antigravity-hybrid-brain`):**
   ```powershell
   $PY = "python"
   & $PY "%USERPROFILE%\.gemini\config\scripts\sync_to_git_repo.py"
