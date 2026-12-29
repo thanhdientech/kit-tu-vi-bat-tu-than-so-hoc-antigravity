@@ -218,7 +218,7 @@ def build_cover_html(facts: dict) -> str:
     return f"""
     <div class="cover-page">
       <div class="cover-top">
-        <div class="cover-kicker">HỒ SƠ MỆNH LÝ TOÀN DIỆN • CHUẨN SOP V3.0</div>
+        <div class="cover-kicker">HỒ SƠ MỆNH LÝ TOÀN DIỆN • CHUẨN SOP V3.1</div>
         <h1 class="cover-title" style="border:none;color:#fff;padding:0;margin:0 0 4mm 0;">TỬ VI ĐẨU SỐ · BÁT TỰ 24 TIẾT KHÍ<br/>THẦN SỐ HỌC SONG HỆ · THIÊN CƠ ĐẠO</h1>
         <p class="cover-subtitle">Bản Xuất Bản Chuẩn Sạch · 16 Ảnh Tinh Bàn Mũi Tên · Trọn Đời 90 Năm &amp; Dẫn Chứng Cổ Thư</p>
       </div>
@@ -263,6 +263,20 @@ def wrap_doc(body_html: str, title: str) -> str:
     )
 
 
+def extract_human_title(md_text: str, fallback_stem: str) -> str:
+    """Trích tiêu đề H1 tiếng Việt sạch cho header PDF (tránh hiển thị tên file gạch dưới)."""
+    for line in md_text.splitlines():
+        s = line.strip()
+        if s.startswith("# "):
+            clean = re.sub(r"[*_`#]", "", s[2:]).strip()
+            clean = re.sub(r"\s+", " ", clean)
+            if len(clean) > 64:
+                clean = clean[:61].rstrip() + "..."
+            return clean
+    clean_fb = re.sub(r"^\d+_", "", fallback_stem).replace("_", " ").strip()
+    return clean_fb[:64]
+
+
 def render_html_to_pdf(page, full_html: str, out_pdf: Path, header_title: str) -> None:
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8", delete=False) as tf:
@@ -280,12 +294,12 @@ def render_html_to_pdf(page, full_html: str, out_pdf: Path, header_title: str) -
             header_template=(
                 f"<div style='width:100%;font-size:7.3pt;color:#64748b;padding:0 13mm;"
                 f"display:flex;justify-content:space-between;font-family:Segoe UI,sans-serif;'>"
-                f"<span>HỒ SƠ MỆNH LÝ TOÀN DIỆN · SOP V3.0</span><span>{safe_title}</span></div>"
+                f"<span>HỒ SƠ MỆNH LÝ TOÀN DIỆN · SOP V3.1</span><span>{safe_title}</span></div>"
             ),
             footer_template=(
                 "<div style='width:100%;font-size:7.3pt;color:#64748b;padding:0 13mm;"
                 "display:flex;justify-content:space-between;font-family:Segoe UI,sans-serif;'>"
-                "<span>Bản Xuất Bản Chuẩn Sạch · Đã Kiểm Toán QA V3</span>"
+                "<span>Bản Xuất Bản Chuẩn Sạch · Đã Kiểm Toán QA V3.1</span>"
                 "<span>Trang <span class='pageNumber'></span> / <span class='totalPages'></span></span></div>"
             ),
         )
@@ -318,9 +332,10 @@ def _export_member_worker(member_dir_str: str, only_90y: bool = False, skip_exis
             for md_path in md_files:
                 md_txt = md_path.read_text(encoding="utf-8")
                 frag = md_to_html_fragment(md_txt, member_dir)
+                clean_h = extract_human_title(md_txt, md_path.stem)
                 out_single = pdf_sub / f"{md_path.stem}.pdf"
                 if not (skip_existing and out_single.is_file() and out_single.stat().st_size > 1000):
-                    render_html_to_pdf(page, wrap_doc(frag, md_path.stem), out_single, f"{ho_ten} — {md_path.stem}")
+                    render_html_to_pdf(page, wrap_doc(frag, clean_h), out_single, clean_h)
                 combined_parts.append(f"<div class='doc-section'>{frag}</div>")
                 core_count += 1
 
@@ -341,8 +356,10 @@ def _export_member_worker(member_dir_str: str, only_90y: bool = False, skip_exis
             for top_md in sorted(ln_root.glob("*.md")):
                 out_pdf = ln_root / "PDF" / f"{top_md.stem}.pdf"
                 if not (skip_existing and out_pdf.is_file() and out_pdf.stat().st_size > 1000):
-                    frag = md_to_html_fragment(top_md.read_text(encoding="utf-8"), top_md.parent)
-                    render_html_to_pdf(page, wrap_doc(frag, top_md.stem), out_pdf, f"{ho_ten} — {top_md.stem}")
+                    t_txt = top_md.read_text(encoding="utf-8")
+                    clean_h = extract_human_title(t_txt, top_md.stem)
+                    frag = md_to_html_fragment(t_txt, top_md.parent)
+                    render_html_to_pdf(page, wrap_doc(frag, clean_h), out_pdf, clean_h)
                 y90_count += 1
 
             # 2. Từng thư mục thập kỷ (01_Thap_Ky_... .. 09_Thap_Ky_...)
@@ -352,8 +369,10 @@ def _export_member_worker(member_dir_str: str, only_90y: bool = False, skip_exis
                 for md_path in sorted(dec_dir.glob("*.md")):
                     out_pdf = pdf_dir / f"{md_path.stem}.pdf"
                     if not (skip_existing and out_pdf.is_file() and out_pdf.stat().st_size > 1000):
-                        frag = md_to_html_fragment(md_path.read_text(encoding="utf-8"), dec_dir)
-                        render_html_to_pdf(page, wrap_doc(frag, md_path.stem), out_pdf, f"{ho_ten} — {md_path.stem}")
+                        m_txt = md_path.read_text(encoding="utf-8")
+                        clean_h = extract_human_title(m_txt, md_path.stem)
+                        frag = md_to_html_fragment(m_txt, dec_dir)
+                        render_html_to_pdf(page, wrap_doc(frag, clean_h), out_pdf, clean_h)
                     y90_count += 1
 
         browser.close()
@@ -374,8 +393,10 @@ def export_root_family(ddir: Path, skip_existing: bool = False) -> int:
         for root_md in root_mds:
             out_rpdf = root_pdf_dir / f"{root_md.stem}.pdf"
             if not (skip_existing and out_rpdf.is_file() and out_rpdf.stat().st_size > 1000):
-                frag = md_to_html_fragment(root_md.read_text(encoding="utf-8"), ddir)
-                render_html_to_pdf(page, wrap_doc(frag, root_md.stem), out_rpdf, f"Hồ Sơ Gia Đình — {root_md.stem}")
+                r_txt = root_md.read_text(encoding="utf-8")
+                clean_h = extract_human_title(r_txt, root_md.stem)
+                frag = md_to_html_fragment(r_txt, ddir)
+                render_html_to_pdf(page, wrap_doc(frag, clean_h), out_rpdf, clean_h)
             count += 1
         browser.close()
     print(f"[OK] Gia đình (Root): Đã xuất {count} PDF tại {root_pdf_dir}")

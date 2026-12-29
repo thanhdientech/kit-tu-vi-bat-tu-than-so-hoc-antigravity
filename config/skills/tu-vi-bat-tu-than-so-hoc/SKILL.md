@@ -30,9 +30,9 @@ group: "Huyền Học & Khai Vấn"
 | :--- | :--- | :--- |
 | **Động cơ An Sao, Bát Tự & Thần Số Học** | [`scripts/destiny_pipeline.py`](./scripts/destiny_pipeline.py) | Chạy Offline (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips): xuất `01_Ho_So_Goc_*_TOOL.md`, `Ban_Do_La_So_*_TOOL.html`, `facts_*.json` & `family_facts_master.json`. |
 | **Chụp Ảnh Minh Chứng 14 Cung Mũi Tên** | [`scripts/generate_palace_screenshots.py`](./scripts/generate_palace_screenshots.py) | Chụp 16 ảnh PNG sắc nét/người (`00_Tinh_Ban_Bac_Phai_iztro.png`, lá số Nam phái, và 14 ảnh mũi tên đỏ chỉ từng cung + tia Tam Phương Tứ Chính). |
-| **Động Cơ Lưu Niên Trọn Đời 90 Năm (V3.0)** | [`scripts/lifetime_90y_engine.py`](./scripts/lifetime_90y_engine.py) | Sinh `lifetime_90y_*.json` + 9 thập kỷ (`90` tệp năm riêng × 12 tháng = `1.080` tháng/người) kèm ảnh mũi tên cung Lưu Thái Tuế, Hộp Đối Chiếu Quá Khứ, Tư Vấn Sự Kiện & trích dẫn Sách/Chương/Mục. |
-| **Xuất PDF 100% Tệp Markdown (V3.0)** | [`scripts/export_dossier_pdf.py`](./scripts/export_dossier_pdf.py) | Xuất PDF A4 đa tiến trình cho **100% tệp `.md`** (Gia đình, 10 tệp lõi, 4 cuốn Gộp Trọn Bộ có bìa, và toàn bộ 90 tệp năm + 9 thập kỷ + mục lục 90 năm). |
-| **Trình Kiểm Toán Độc Lập 15 Bước (V3.0)** | [`scripts/qa_dossier_auditor.py`](./scripts/qa_dossier_auditor.py) | Đối chiếu tự động 100% tệp lõi + 90 năm với JSON Ground Truth, quét trùng sao 12 cung, kiểm toán chéo gia đình, xác minh 100% MD↔PDF bằng `fitz` & `--strict-clean`. |
+| **Động Cơ Lưu Niên Trọn Đời 90 Năm (V3.1)** | [`scripts/lifetime_90y_engine.py`](./scripts/lifetime_90y_engine.py) | Sinh `lifetime_90y_*.json` + 9 thập kỷ (`90` tệp năm × 12 tháng = `1.080` tháng/người), khóa đủ **12/12 cung Lưu Nguyệt/năm** (0 nhảy cóc), ẩn Kim Lâu/Hoang Ốc cho tuổi `≤ 17`, đồng bộ Đồng Hạn `1–5t` & ảnh mũi tên cung Lưu Thái Tuế. |
+| **Xuất PDF 100% Tệp Markdown (V3.1)** | [`scripts/export_dossier_pdf.py`](./scripts/export_dossier_pdf.py) | Xuất PDF A4 đa tiến trình cho **100% tệp `.md`** với tiêu đề H1 tiếng Việt sạch + chân trang thống nhất `QA V3.1` (Gia đình, 10 tệp lõi, cuốn Trọn Bộ, 90 tệp năm + 9 thập kỷ + mục lục 90 năm). |
+| **Trình Kiểm Toán Độc Lập 18 Bước (V3.1)** | [`scripts/qa_dossier_auditor.py`](./scripts/qa_dossier_auditor.py) | Đối chiếu tự động 100% tệp lõi + File `05` (Can Chi 24 Tiết Khí ngày 15 DL) + 90 năm (`12/12` Lưu Nguyệt/năm, ẩn hạn `≤ 17t`), quét trùng sao, GFM table, 100% MD↔PDF bằng `fitz` & `--strict-clean`. |
 | **Danh Mục Trích Dẫn Cổ Thư & Chương Mục** | [`references/08-danh-muc-trich-dan-co-thu-va-toa-do-chuong-muc.md`](./references/08-danh-muc-trich-dan-co-thu-va-toa-do-chuong-muc.md) | Bảng tra tọa độ Quyển/Chương/Mục chuẩn xác cho 12 nhóm luận giải (cấm bịa số trang ảo) & quy chuẩn nhúng ảnh minh chứng. |
 | **Mẫu Dữ Liệu Đầu Vào Chuẩn JSON** | [`examples/sample_profiles.json`](./examples/sample_profiles.json) | Khung JSON mẫu ẩn danh cho chế độ chạy 1 người hoặc chạy hàng loạt cho cả gia đình / đội nhóm. |
 | **SOP V3.0: Kiến Trúc 10 File & Quy Tắc** | [`references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md`](./references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md) | 6 nguyên tắc bất biến, cấu trúc chi tiết 10 tệp hồ sơ cá nhân (`00`..`09`), phân tầng Người lớn vs Trẻ nhỏ & mẫu Prompt chuyên sâu. |
@@ -68,7 +68,7 @@ group: "Huyền Học & Khai Vấn"
 ### Bước 4 — Sinh Ảnh Minh Chứng 14 Cung, Trọn Đời 90 Năm & Xuất 100% PDF (`V3.0`)
 ```powershell
 $PY = "python"
-$SK = "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts"
+$SK = "$HOME\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts"
 & $PY "$SK\generate_palace_screenshots.py" --dossier-dir "<thu_muc_xuat>"
 & $PY "$SK\lifetime_90y_engine.py" --dossier-dir "<thu_muc_xuat>" --current-year 2026 --span-years 90
 & $PY "$SK\export_dossier_pdf.py" --dossier-dir "<thu_muc_xuat>" --workers 4

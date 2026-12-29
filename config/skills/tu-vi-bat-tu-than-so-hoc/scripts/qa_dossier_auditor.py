@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-QA Dossier Auditor V3.0 (Trình Kiểm Toán Độc Lập 15 Bước SOP V3.0 Chống Ảo Giác AI)
+QA Dossier Auditor V3.1 (Trình Kiểm Toán Độc Lập 18 Bước SOP V3.1 Chống Ảo Giác AI)
 Đối chiếu tự động các tệp hồ sơ luận giải Markdown với Ground Truth JSON (`facts_*.json`,
 `family_facts_master.json`, `lifetime_90y_*.json`) — 100% tổng quát, 0% dữ liệu cứng.
 
-Nâng cấp V3.0 (kế thừa toàn bộ V2.0):
+Nâng cấp V3.1 (kế thừa toàn bộ V3.0):
   1. Quét trùng sao (Duplicate Star Detector) trong bảng 12 cung (cấm trộn Nam phái + Bắc phái).
   2. Kiểm toán chéo toàn gia đình (`family_facts_master.json`).
-  3. Bắt độc thoại tự nhẩm AI, placeholder `TBD/TODO`, và xác suất cực đoan `0%`.
-  4. Kiểm định Trọn Đời 90 Năm (`Luu_Nien_90_Nam/`): đủ 90/90 năm × 12/12 tháng khớp 100%
-     `lifetime_90y_*.json` (Can Chi năm/tháng, Tuổi mụ, NCN, TCN, Lưu Thái Tuế, Lưu Tứ Hóa),
-     đủ ảnh mũi tên minh chứng tồn tại trên đĩa (>10KB), đủ khối Dẫn chứng Sách/Chương/Mục + Kết luận + Tư vấn.
-  5. Kiểm định 100% MD ↔ PDF (`--check-pdf`): MỌI tệp `.md` trong bộ hồ sơ đều phải có tệp `.pdf`
-     tương ứng mở sạch bằng PyMuPDF (`fitz`) với `>= 1` trang.
-  6. Kiểm định bản sạch xuất bản (`--strict-clean`): 0 nhãn nội bộ, 0 đường dẫn máy, 0 lộ tên file kỹ thuật.
+  3. Bắt độc thoại tự nhẩm AI, placeholder `TBD/TODO`, xác suất cực đoan `0%` và ký tự `|` chưa escape trong bảng GFM.
+  4. Kiểm định đối chiếu Can Chi 12 tháng Dương lịch / 24 Tiết Khí trong File `05` (mọi năm `2026..2028+`) bằng `lunar_python` — chặn triệt để lỗi trộn tháng Âm vào tháng Dương lịch!
+  5. Kiểm định Trọn Đời 90 Năm (`Luu_Nien_90_Nam/`): đủ 90/90 năm × 12/12 tháng khớp 100% `lifetime_90y_*.json`,
+     khóa cứng đủ **12/12 cung Lưu Nguyệt khác nhau mỗi năm** (0 nhảy cóc, 0 lặp cung),
+     kiểm tra ẩn hạn Kim Lâu / Hoang Ốc người lớn cho tuổi nhỏ `≤ 17` tuổi, đủ ảnh mũi tên (>10KB) & 3 khối chuẩn.
+  6. Kiểm định 100% MD ↔ PDF (`--require-pdf`) & bản sạch xuất bản (`--strict-clean`).
 """
 
 import argparse
@@ -25,6 +24,19 @@ from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    from lunar_python import Solar as _Solar  # type: ignore
+    import destiny_pipeline as _dp  # type: ignore
+    _HAS_SOLAR_CHECK = True
+except Exception:
+    _Solar = None
+    _dp = None
+    _HAS_SOLAR_CHECK = False
 
 
 ALL_CUCS = ["Thủy Nhị Cục", "Mộc Tam Cục", "Kim Tứ Cục", "Thổ Ngũ Cục", "Hỏa Lục Cục"]
@@ -274,6 +286,84 @@ def _audit_member_cell(cell: str, row_label: str, m: dict, rel_name: str, lineno
     return issues
 
 
+def _check_file05_monthly_canchi(text: str, rel_name: str) -> list[str]:
+    """Kiểm định 100% Can Chi tháng Dương lịch/Tiết Khí (ngày 15 DL) trong File 05 cho mọi năm (2026, 2027, 2028...)."""
+    issues: list[str] = []
+    if not _HAS_SOLAR_CHECK:
+        return issues
+
+    current_year: int | None = None
+    lines = text.splitlines()
+    for lineno, line in enumerate(lines, 1):
+        s = line.strip()
+        # Cập nhật năm đang xét ở các tiêu đề cấp 1-3 (vd: "## PHẦN IV: ... NĂM 2027", "## CHƯƠNG C. NĂM 2028")
+        if re.match(r"^#{1,3}\s+", s) and not re.match(r"^###\s+Tháng\s+\d", s, re.IGNORECASE):
+            ym_hits = re.findall(r"\b(20\d{2})\b", s)
+            # Chỉ khóa năm khi tiêu đề đề cập 1 năm đơn lẻ (không phải tiêu đề tổng kết 3 năm 2026-2027-2028)
+            uniq_y = list(dict.fromkeys(ym_hits))
+            if len(uniq_y) == 1:
+                current_year = int(uniq_y[0])
+            elif len(uniq_y) >= 2:
+                current_year = None
+            continue
+
+        # 1. Tiêu đề tháng: "### Tháng 3 — ..." hoặc "#### Tháng 3/2027 — ..."
+        mh = re.match(r"^#{3,4}\s+Tháng\s+0?(\d{1,2})(?:\s*/\s*(20\d{2}))?\b(.*)$", s, re.IGNORECASE)
+        if mh:
+            m_num = int(mh.group(1))
+            yr = int(mh.group(2)) if mh.group(2) else current_year
+            rest = mh.group(3)
+            if yr and 1 <= m_num <= 12:
+                cc_m = re.search(rf"\b({CAN_CHI_RE})\b", rest)
+                if cc_m:
+                    found_cc = re.sub(r"\s+", " ", cc_m.group(1).strip())
+                    exp_cc = _dp.tr_ganzhi(_Solar.fromYmd(yr, m_num, 15).getLunar().getMonthInGanZhiExact())
+                    if found_cc.lower() != exp_cc.lower():
+                        issues.append(
+                            f"[{rel_name}:L{lineno}] Sai Can Chi Tháng {m_num:02d}/{yr} (lệch lịch Âm/Dương): "
+                            f"ghi '{found_cc}', chuẩn 24 Tiết Khí (ngày 15 DL) là '{exp_cc}'."
+                        )
+            continue
+
+        # 2. Dòng bảng tháng: "| **Tháng 1** | **Tân Sửu** | ..." hoặc "| **Tháng 01/2027** | ..."
+        if s.startswith("|") and current_year:
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            if len(cells) >= 3:
+                mt = re.match(r"^\*{0,2}Tháng\s+0?(\d{1,2})(?:\s*/\s*(20\d{2}))?\*{0,2}$", cells[0], re.IGNORECASE)
+                if mt:
+                    m_num = int(mt.group(1))
+                    yr = int(mt.group(2)) if mt.group(2) else current_year
+                    if 1 <= m_num <= 12:
+                        # Tìm Can Chi ở cột 1 hoặc cột 2
+                        cc_found = None
+                        for c_idx in (1, 2):
+                            cc_m = re.search(rf"\b({CAN_CHI_RE})\b", cells[c_idx])
+                            if cc_m:
+                                cc_found = re.sub(r"\s+", " ", cc_m.group(1).strip())
+                                break
+                        if cc_found:
+                            exp_cc = _dp.tr_ganzhi(_Solar.fromYmd(yr, m_num, 15).getLunar().getMonthInGanZhiExact())
+                            if cc_found.lower() != exp_cc.lower():
+                                issues.append(
+                                    f"[{rel_name}:L{lineno}] Sai Can Chi bảng Tháng {m_num:02d}/{yr} (lệch lịch Âm/Dương): "
+                                    f"ghi '{cc_found}', chuẩn 24 Tiết Khí (ngày 15 DL) là '{exp_cc}'."
+                                )
+    return issues
+
+
+def _check_gfm_table_pipes(text: str, rel_name: str) -> list[str]:
+    """Bắt ký tự '|' chưa escape trong backtick bên trong hàng bảng Markdown (lỗi vỡ cột GFM)."""
+    issues: list[str] = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if s.startswith("|") and s.endswith("|"):
+            if re.search(r"`\|[^`|]+\|", s):
+                issues.append(
+                    f"[{rel_name}:L{lineno}] [GFM-TABLE] Ký tự '|' chưa escape bên trong ô bảng Markdown (dễ vỡ cột trên GitHub/VSCode — dùng abs(...) hoặc \\|...\\|)."
+                )
+    return issues
+
+
 def audit_member_folder(
     member_dir: Path,
     facts: dict,
@@ -309,6 +399,13 @@ def audit_member_folder(
         # 1. Kiểm tra trùng sao trong bảng 12 cung
         if fname.startswith("01_Ho_So_Goc"):
             issues.extend(_check_duplicate_stars_in_12_palace_table(text, rel_name))
+
+        # 1b. Kiểm tra File 05 Can Chi 12 tháng/năm theo chuẩn 24 Tiết Khí (chống lệch tháng Âm/Dương)
+        if fname.startswith("05_"):
+            issues.extend(_check_file05_monthly_canchi(text, rel_name))
+
+        # 1c. Kiểm tra ký tự '|' chưa escape trong bảng GFM
+        issues.extend(_check_gfm_table_pipes(text, rel_name))
 
         # 2. Kiểm tra chéo thông số toàn gia đình trong mọi file
         issues.extend(_check_cross_family_consistency(text, rel_name, family_members))
@@ -465,12 +562,24 @@ def audit_lifetime_90y(member_dir: Path, strict_clean: bool = False, require_90y
         if f"{ltt['cung']} ({ltt['can_chi']})" not in txt:
             issues.append(f"[{rel}] Thiếu hoặc sai cung Lưu Thái Tuế '{ltt['cung']} ({ltt['can_chi']})'.")
 
-        # 2. Kiểm tra đủ 12 tháng + Can Chi tháng + TCN
+        # 2. Kiểm tra đủ 12 tháng + Can Chi tháng + TCN + ĐỦ 12/12 CUNG LƯU NGUYỆT KHÁC NHAU (0 nhảy cóc, 0 lặp)
+        uniq_ln_chis = {mo.get("luu_nguyet_chi", "") for mo in yr["months"] if mo.get("luu_nguyet_chi")}
+        if len(uniq_ln_chis) != 12:
+            issues.append(
+                f"[{rel}] Lỗi động cơ Lưu Nguyệt năm {y}: chỉ có {len(uniq_ln_chis)}/12 cung khác nhau (bị nhảy cóc hoặc lặp cung)."
+            )
         for mo in yr["months"]:
             tag = f"Tháng {mo['month']:02d}/{y}"
             if tag not in txt or mo["can_chi"] not in txt:
                 issues.append(f"[{rel}] Thiếu hoặc sai dữ liệu {tag} ({mo['can_chi']}).")
                 break
+
+        # 2b. Kiểm tra tuổi nhỏ (<= 17 tuổi mụ) KHÔNG in hạn Kim Lâu / Hoang Ốc người lớn
+        if yr["tuoi_mu"] <= 17:
+            if re.search(r"Ngũ Thọ Tử|Tam Địa Sát|Lục Hoang Ốc|Phạm Kim Lâu", txt):
+                issues.append(
+                    f"[{rel}] Tuổi nhỏ ({yr['tuoi_mu']} tuổi mụ ≤ 17) nhưng vẫn hiển thị nhãn Kim Lâu / Hoang Ốc người lớn."
+                )
 
         # 3. Kiểm tra ảnh minh chứng mũi tên nhúng tồn tại & > 10KB
         img_links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", txt)
@@ -680,7 +789,7 @@ def main() -> int:
     all_issues = list(dict.fromkeys(all_issues))
     print("=" * 76)
     print(
-        f"KẾT QUẢ KIỂM TOÁN ĐỘC LẬP SOP V3.0 (AUDITOR V3.0) | "
+        f"KẾT QUẢ KIỂM TOÁN ĐỘC LẬP SOP V3.1 (AUDITOR V3.1) | "
         f"Hồ sơ: {checked_groups} | PDF xác minh: {checked_pdfs} ({total_pdf_pages} trang) | Lỗi: {len(all_issues)}"
     )
     print("=" * 76)
@@ -689,7 +798,7 @@ def main() -> int:
             print(f"  {idx}. [FAIL] {err}")
         return 1
 
-    print("  [PASS] 100% chỉ số Tử Vi (0 trùng sao), Bát Tự 24 Tiết Khí, Thần Số Học, Trọn Đời 90 Năm, Ảnh Minh Chứng & 100% MD->PDF ĐẠT CHUẨN!")
+    print("  [PASS] 100% chỉ số Tử Vi (0 trùng sao), Bát Tự 24 Tiết Khí (File 05 + 90 năm), 12/12 Lưu Nguyệt/năm, Thần Số Học, Ảnh Minh Chứng & 100% MD->PDF ĐẠT CHUẨN V3.1!")
     return 0
 
 

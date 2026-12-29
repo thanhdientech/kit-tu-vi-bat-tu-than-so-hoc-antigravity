@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Lifetime 90-Year Deterministic Destiny Engine (Team 16 V3.0)
+Lifetime 90-Year Deterministic Destiny Engine (Team 16 V3.1)
 Động cơ tính toán & biên soạn trọn đời 90 năm từ năm sinh (birth_year -> birth_year + 89):
   - 100% tính toán tất định bằng iztro-py (horoscope năm + 12 tháng), lunar_python (24 Tiết Khí)
     và Pythagoras/Phillips (Năm Cá Nhân, 12 Tháng Cá Nhân, Đỉnh Cao/Thách Thức, Kim Lâu, Hoang Ốc, Tam Tai).
@@ -33,7 +33,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from iztro_py import astro  # noqa: E402
-from lunar_python import Solar  # noqa: E402
+from lunar_python import Lunar, Solar  # noqa: E402
 import destiny_pipeline as dp  # noqa: E402
 
 
@@ -427,10 +427,12 @@ def compute_90y_data(facts: dict, current_year: int = 2026, span_years: int = 90
                 pass
         is_dong_han = dv_palace is None
         if is_dong_han:
-            dv_palace = palaces_by_chi[facts["tuvi"]["menh_chi"]]
-            dv_chi = facts["tuvi"]["menh_chi"]
-            dv_tuoi_range = f"Đồng Hạn 1 - {max(1, min_dv_start - 1)}"
-            dv_cung_label = f"Đồng Hạn · Mệnh ({dv_palace['can']} {dv_chi})"
+            # Đồng bộ 100% cung Đồng Hạn (1t Mệnh, 2t Tài Bạch, 3t Tật Ách, 4t Phu Thê, 5t Phúc Đức) với iztro-py & tu_hoa
+            dh_chi = dp.tr_iztro_key(hy.decadal.earthly_branch)
+            dv_palace = palaces_by_chi.get(dh_chi, palaces_by_chi[facts["tuvi"]["menh_chi"]])
+            dv_chi = dv_palace["chi"]
+            dv_tuoi_range = f"Đồng Hạn {tuoi_mu}t (trước ĐV 1: 1–{max(1, min_dv_start - 1)}t)"
+            dv_cung_label = f"Đồng Hạn ({tuoi_mu}t) · {dv_palace['name']} ({dv_palace['can']} {dv_chi})"
         else:
             dv_chi = dv_palace["chi"]
             dv_tuoi_range = dv_palace["dai_van"]
@@ -496,14 +498,19 @@ def compute_90y_data(facts: dict, current_year: int = 2026, span_years: int = 90
             else:
                 year_grade = f"Phòng Thủ Cao — Ưu Tiên An Toàn & Bảo Toàn{ky_tat_note}"
 
-        # 4. Chi tiết 12 tháng (dùng ngày 15 mỗi tháng Dương lịch để khớp Tiết Khí)
+        # 4. Chi tiết 12 tháng:
+        #    - Bát Tự & Tháng Cá Nhân theo ngày 15 mỗi tháng Dương lịch (khớp chuẩn 24 Tiết Khí)
+        #    - Lưu Nguyệt Tử Vi tính theo 12 tháng Âm lịch tuần tự (T02 DL Lập Xuân Dần -> T01 ÂL .. T01 DL Tiểu Hàn Sửu -> T12 ÂL)
+        #      bảo đảm 100% đủ 12 cung Lưu Nguyệt khác nhau mỗi năm, 0 nhảy cóc, 0 lặp cung!
         months_list = []
         for m in range(1, 13):
             sol_m = Solar.fromYmd(y, m, 15)
             lun_m = sol_m.getLunar()
             cc_m = dp.tr_ganzhi(lun_m.getMonthInGanZhiExact())
             can_m, chi_m = cc_m.split()
-            hm = chart.horoscope(f"{y}-{m:02d}-15")
+            lunar_m_num = ((m - 2) % 12) + 1
+            sol_ln = Lunar.fromYmd(y, lunar_m_num, 15).getSolar()
+            hm = chart.horoscope(f"{sol_ln.getYear()}-{sol_ln.getMonth():02d}-{sol_ln.getDay():02d}")
             ln_chi = dp.tr_iztro_key(hm.monthly.earthly_branch)
             ln_palace = palaces_by_chi[ln_chi]
             m_mut = [dp.tr_iztro_key(s) for s in (hm.monthly.mutagen or [])]
@@ -529,6 +536,7 @@ def compute_90y_data(facts: dict, current_year: int = 2026, span_years: int = 90
                 "can": can_m,
                 "chi": chi_m,
                 "thang_ca_nhan": tcn,
+                "luu_nguyet_thang_am": lunar_m_num,
                 "luu_nguyet_cung": ln_palace["name"],
                 "luu_nguyet_chi": ln_chi,
                 "luu_nguyet_chinh_tinh": ln_palace["chinh_tinh"] or ["Vô Chính Diệu"],
@@ -587,6 +595,7 @@ def compute_90y_data(facts: dict, current_year: int = 2026, span_years: int = 90
             "kim_lau": kl,
             "hoang_oc": ho,
             "tam_tai": tt,
+            "han_dan_gian_ap_dung": tuoi_mu >= 18,
             "total_score": total_score,
             "year_grade": year_grade,
             "age_stage": age_stage_profile(tuoi_mu),
@@ -749,13 +758,13 @@ def render_year_markdown(facts: dict, data90: dict, yr: dict) -> str:
         "| :--- | :--- | :--- |",
         f"| **Can Chi & Nạp Âm Năm** | **{yr['can_chi']}** · Nạp Âm: *{yr['nap_am']}* | {yr['elem_label']} |",
         f"| **Tuổi Mụ & Giai Đoạn** | **{tuoi} tuổi mụ** ({stage['label']}) | Trọng tâm: {stage['focus']} |",
-        f"| **Đại Vận Tử Vi (10 năm)** | " + (f"**{dv_tv['cung']}** *({dv_tv['tuoi_range']}t — trước Đại Vận 1)*" if dv_tv.get("is_dong_han") else f"Cung **{dv_tv['cung']} ({dv_tv['can_chi']})** *(nhịp {dv_tv['tuoi_range']}t)*") + f" | Chính tinh: *{', '.join(dv_tv['chinh_tinh'])}* |",
+        f"| **Đại Vận Tử Vi (10 năm)** | " + (f"**{dv_tv['cung']}** *({dv_tv['tuoi_range']})*" if dv_tv.get("is_dong_han") else f"Cung **{dv_tv['cung']} ({dv_tv['can_chi']})** *(nhịp {dv_tv['tuoi_range']}t)*") + f" | Chính tinh: *{', '.join(dv_tv['chinh_tinh'])}* |",
         f"| **Lưu Thái Tuế Năm {y}** | Cung **{ltt['cung']} ({ltt['can_chi']})**" + (" *(trùng Cung Thân)*" if ltt["is_than"] else "") + (" *(trùng Lai Nhân Cung)*" if ltt["is_lai_nhan"] else "") + f" | Tọa thủ: *{', '.join(ltt['chinh_tinh'])}* |",
         f"| **Tiểu Hạn Năm {y}** | Cung **{th['cung']} ({th['chi']})** | Cộng hưởng trực tiếp biến động cá nhân trong năm |",
         f"| **Đại Vận Bát Tự** | **{dv_bt['can_chi']}** *(giai đoạn {dv_bt['nam']})* | Khung khí hậu 10 năm chi phối nền tảng năm {y} |",
         f"| **Tương Tác Tứ Trụ Gốc** | {'; '.join(yr['bazi_relations']) if yr['bazi_relations'] else 'Bình hòa với cả 4 trụ gốc'} | Mức độ kích hoạt biến động (Xung/Hợp/Trùng) |",
         f"| **Thần Số Học Năm {y}** | **Năm Cá Nhân {yr['nam_ca_nhan']}** (*{py_title}*) · Đỉnh Cao Chặng {yr['pinnacle']['stage']} (**Số {yr['pinnacle']['pinnacle']}**) · Thách thức **{yr['pinnacle']['challenge']}** | Chủ đề năm: {py_desc} |",
-        f"| **Hạn Dân Gian** | **{yr['kim_lau']}** · **{yr['hoang_oc']}** · **{yr['tam_tai']}** | Cơ sở cân nhắc việc trọng đại (an cư, khởi công) |",
+        f"| **Hạn Dân Gian** | " + (f"Chưa áp dụng Kim Lâu / Hoang Ốc cho tuổi nhỏ (`≤ 17` tuổi) · Chỉ tham khảo Tam Tai: **{yr['tam_tai']}**" if tuoi <= 17 else f"**{yr['kim_lau']}** · **{yr['hoang_oc']}** · **{yr['tam_tai']}**") + " | " + ("Tuổi nhỏ chưa xét hạn xây dựng/cưới hỏi; chỉ giữ an toàn vận động nếu gặp Tam Tai" if tuoi <= 17 else "Cơ sở cân nhắc việc trọng đại (an cư, khởi công)") + " |",
         "",
         f"### Ảnh Minh Chứng Tinh Bàn — Mũi Tên Chỉ Cung Lưu Thái Tuế Năm {y} (`{ltt['cung']} — {ltt['chi']}`)",
         "",
@@ -790,8 +799,9 @@ def render_year_markdown(facts: dict, data90: dict, yr: dict) -> str:
 
     for m in yr["months"]:
         analysis, action = _build_month_narrative(yr, m, dhk)
+        am_tag = f"T{m.get('luu_nguyet_thang_am', m['month']):02d} ÂL"
         lines.append(
-            f"| **Tháng {m['month']:02d}/{y}** | {m['tiet_khi']}<br>**{m['can_chi']}** · TCN **{m['thang_ca_nhan']}** | **{m['luu_nguyet_cung']} ({m['luu_nguyet_chi']})**<br>*{m['grade']}* | {analysis} | {action} |"
+            f"| **Tháng {m['month']:02d}/{y}** | {m['tiet_khi']}<br>**{m['can_chi']}** · TCN **{m['thang_ca_nhan']}** | **{m['luu_nguyet_cung']} ({m['luu_nguyet_chi']})** *({am_tag})*<br>*{m['grade']}* | {analysis} | {action} |"
         )
 
     lines += [
@@ -865,8 +875,9 @@ def render_decade_overview_md(facts: dict, data90: dict, dec_idx: int, dec_years
     clean_build_yrs = [
         f"**{x['year']} ({x['can_chi']})**"
         for x in dec_years
-        if ("Không phạm" in x["kim_lau"]) and ("(Tốt)" in x["hoang_oc"]) and ("Không phạm" in x["tam_tai"])
+        if (x["tuoi_mu"] >= 18) and ("Không phạm" in x["kim_lau"]) and ("(Tốt)" in x["hoang_oc"]) and ("Không phạm" in x["tam_tai"])
     ]
+    all_child_decade = all(x["tuoi_mu"] <= 17 for x in dec_years)
 
     lines = [
         f"# TỔNG QUAN THẬP KỶ {dec_idx:02d} ({y1} – {y2} · TUỔI MỤ {t1} – {t2}): {ho_ten.upper()}",
@@ -887,11 +898,15 @@ def render_decade_overview_md(facts: dict, data90: dict, dec_idx: int, dec_years
         fname = f"Nam_{x['year']}_{slug_cc}.md"
         loc = x["luu_tu_hoa"][0]
         ky = x["luu_tu_hoa"][3]
-        kl_s = "Sạch KL" if "Không phạm" in x["kim_lau"] else x["kim_lau"].replace("Phạm ", "")
-        ho_s = x["hoang_oc"].split("(")[0].strip()
         tt_s = "0 TT" if "Không phạm" in x["tam_tai"] else "**Tam Tai**"
+        if x["tuoi_mu"] <= 17:
+            han_col = f"Chưa áp dụng (≤17t) · {tt_s}"
+        else:
+            kl_s = "Sạch KL" if "Không phạm" in x["kim_lau"] else x["kim_lau"].replace("Phạm ", "")
+            ho_s = x["hoang_oc"].split("(")[0].strip()
+            han_col = f"{kl_s} · {ho_s} · {tt_s}"
         lines.append(
-            f"| **{x['year']}** | {x['can_chi']} | {x['tuoi_mu']} | **{x['nam_ca_nhan']}** | {x['bazi_dai_van']['can_chi']} | {x['luu_thai_tue']['cung']} ({x['luu_thai_tue']['chi']}) | Lộc: *{loc['sao']}* ({loc['cung']})<br>Kỵ: *{ky['sao']}* ({ky['cung']}) | {kl_s} · {ho_s} · {tt_s} | {x['year_grade']} | `{fname}` |"
+            f"| **{x['year']}** | {x['can_chi']} | {x['tuoi_mu']} | **{x['nam_ca_nhan']}** | {x['bazi_dai_van']['can_chi']} | {x['luu_thai_tue']['cung']} ({x['luu_thai_tue']['chi']}) | Lộc: *{loc['sao']}* ({loc['cung']})<br>Kỵ: *{ky['sao']}* ({ky['cung']}) | {han_col} | {x['year_grade']} | `{fname}` |"
         )
 
     lines += [
@@ -902,7 +917,7 @@ def render_decade_overview_md(facts: dict, data90: dict, dec_idx: int, dec_years
         "",
         f"- **Nhóm năm Vượng Khí nổi bật trong thập kỷ:** {', '.join(best_yrs) if best_yrs else 'Phân bổ cân bằng, ưu tiên các năm không phạm Tam Tai và hợp Dụng Thần'}.",
         f"- **Nhóm năm Cần Siết Kỷ Luật & Phòng Thủ:** {', '.join(caution_yrs) if caution_yrs else 'Không có năm xung khắc cực đoan; vẫn giữ phòng thủ vào các tháng Kỵ Thần'}.",
-        f"- **Nhóm năm Sạch Hạn Dân Gian (thuận an cư / việc lớn):** {', '.join(clean_build_yrs) if clean_build_yrs else 'Không có năm sạch hoàn toàn cả 3 hạn; khi làm việc lớn cân nhắc chọn tháng đẹp hoặc mượn tuổi'}.",
+        f"- **Nhóm năm Sạch Hạn Dân Gian (thuận an cư / việc lớn):** " + ("Giai đoạn tuổi nhỏ (`≤ 17` tuổi) chưa áp dụng hạn Kim Lâu / Hoang Ốc xây dựng – cưới hỏi." if all_child_decade else (', '.join(clean_build_yrs) if clean_build_yrs else 'Không có năm sạch hoàn toàn cả 3 hạn; khi làm việc lớn cân nhắc chọn tháng đẹp hoặc mượn tuổi')) + ".",
         "",
         f"> **Dẫn chứng (Dữ kiện & Sách/Chương/Mục):** Tổng hợp tất định 10 năm liên tiếp `{y1}–{y2}` (120 tháng) từ động cơ `iztro-py`, `lunar_python` và Pythagoras/Phillips của {ho_ten}; đối chiếu *Tử Vi Đẩu Số Toàn Thư* (**Quyển 3 — Đại Hạn & Lưu Niên**), *Tử Bình Chân Thuyên* (**Thiên Luận Hành Vận**) và *Numerology: The Complete Guide Vol. 2* (**Part V**, Goodwin).",
         f"> **Kết luận cho người xem:** Thập kỷ **{y1}–{y2}** (tuổi mụ {t1}–{t2}) mang lại bức tranh rất rõ giữa các năm thuận khí để bứt phá/tích lũy và các năm cần phòng thủ giữ an toàn. Mở trực tiếp từng tệp `Nam_YYYY_*.pdf` để xem chi tiết 12 tháng, ảnh mũi tên cung Lưu Thái Tuế và bảng hành động từng sự kiện.",

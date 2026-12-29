@@ -142,12 +142,15 @@ INJECT_JS = r"""
     return { x: box.cx - dx * scale, y: box.cy - dy * scale };
   }
 
-  // Điểm xuất phát mũi tên đỏ ngắn gọn (58px) hướng thẳng vào mép ô Target — KHÔNG che chữ Thiên Bàn giữa!
-  const tip = edgePointToward(T, C.cx, C.cy, 2);
+  // Điểm xuất phát mũi tên đỏ gọn sắc nét nằm trong vùng lề đệm (gutter) — TUYỆT ĐỐI KHÔNG che chữ Thiên Bàn giữa!
+  const dxRaw = T.cx - C.cx;
+  const dyRaw = T.cy - C.cy;
+  const isHoriz = Math.abs(dxRaw) > Math.abs(dyRaw) * 1.15;
+  const tip = edgePointToward(T, C.cx, C.cy, isHoriz ? -6 : -2);
   const dx = tip.x - C.cx;
   const dy = tip.y - C.cy;
   const dist = Math.hypot(dx, dy) || 1;
-  const arrowLen = Math.min(62, dist * 0.25);
+  const arrowLen = isHoriz ? 18 : Math.min(28, dist * 0.14);
   const startX = tip.x - (dx / dist) * arrowLen;
   const startY = tip.y - (dy / dist) * arrowLen;
 
@@ -168,8 +171,8 @@ INJECT_JS = r"""
 
   svg.innerHTML = `
     <defs>
-      <marker id="arrow-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-        <path d="M 0 1 L 12 6 L 0 11 z" fill="#ef4444" stroke="#ffffff" stroke-width="0.7" />
+      <marker id="arrow-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 12 6 L 0 11 z" fill="#ef4444" stroke="#ffffff" stroke-width="0.8" />
       </marker>
       <marker id="arrow-38bdf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
@@ -178,17 +181,17 @@ INJECT_JS = r"""
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
       </marker>
       <filter id="red-glow" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.8" />
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.8" />
       </filter>
     </defs>
     ${makeRay(oppEl, '#38bdf8')}
     ${makeRay(tri1El, '#10b981')}
     ${makeRay(tri2El, '#10b981')}
     <line x1="${startX.toFixed(1)}" y1="${startY.toFixed(1)}" x2="${tip.x.toFixed(1)}" y2="${tip.y.toFixed(1)}"
-          stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" opacity="0.92" filter="url(#red-glow)" />
+          stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.92" filter="url(#red-glow)" />
     <line x1="${startX.toFixed(1)}" y1="${startY.toFixed(1)}" x2="${tip.x.toFixed(1)}" y2="${tip.y.toFixed(1)}"
-          stroke="#ef4444" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-red)" />
-    <circle cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="5.5" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+          stroke="#ef4444" stroke-width="3.8" stroke-linecap="round" marker-end="url(#arrow-red)" />
+    <circle cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="4" fill="#ef4444" stroke="#ffffff" stroke-width="1.6" />
   `;
   wrapper.appendChild(svg);
 }
