@@ -14,12 +14,13 @@ Thực hiện tuần tự từng bước và báo kết quả thực tế (Exit 
 1. Kiểm tra máy đã có Python (3.11–3.13) và Git chưa; nếu thiếu thì hướng dẫn rõ link tải để tôi cài.
 2. Nếu thư mục hiện tại chưa có file `CAI_DAT_1_CLICK_WINDOWS.bat` thì chạy `git clone https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity.git` (repo công khai, tải thẳng không cần đăng nhập).
 3. Sao chép cấu hình vào `%USERPROFILE%\.gemini\config\` (tương đương chạy `CAI_DAT_1_CLICK_WINDOWS.bat` — gộp thêm an toàn, không xóa các Team/Skill khác tôi đang có).
-4. Cài đầy đủ thư viện Python trong `requirements.txt` (gồm `iztro-py`, `lunar_python`, `playwright`, `markdown`, `PyMuPDF`) và chạy `python -m playwright install chromium` để phục vụ chụp ảnh lá số mũi tên & xuất PDF A4.
+4. Cài đầy đủ thư viện Python trong `requirements.txt` (gồm `iztro-py`, `lunar_python`, `playwright`, `markdown`, `PyMuPDF`, `numpy`, `scipy`, `edge-tts`) và chạy `python -m playwright install chromium` để phục vụ chụp ảnh lá số mũi tên, xuất PDF A4 & dựng video tóm tắt.
 5. Chạy `python "%USERPROFILE%\.gemini\config\scripts\setup_portable_antigravity.py"` để đăng ký MCP `agy-skill-hub`, 2 Hooks và dựng chỉ mục tìm kiếm FTS5.
 6. Chạy lệnh kiểm thử thực tế:
    `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py" --help`
    `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\lifetime_90y_engine.py" --help`
    `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\qa_dossier_auditor.py" --help`
+   `python "%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_video_pipeline.py" --check-env`
    Xác nhận tất cả đạt `Exit code 0` rồi báo tôi mở lại Google Antigravity và sẵn sàng nhập thông tin lập lá số!
 ```
 
@@ -59,9 +60,12 @@ Sau khi tôi cung cấp (hoặc hỏi gộp rõ ràng ngay trong bảng hỏi), 
    - Bát Tự 24 Tiết Khí: định rõ **Dụng Thần – Hỷ Thần – Kỵ Thần** từ Lệnh Tháng Tiết khí.
    - Thần Số Học Song Hệ: 18 chỉ số Pythagoras + Biểu đồ 3×3 Phillips + 4 Đỉnh Kim Tự Tháp + Năm Cá Nhân.
    - Mọi phần luận giải từ File `00` đến `09` bắt buộc có đủ 3 khối: **Dẫn chứng (Dữ kiện & Sách/Quyển/Chương/Mục theo `references/08`, cấm bịa số trang ảo)** · **Kết luận cho người xem** · **Tư vấn phải làm gì**.
-5. **Xuất 100% PDF & QA Độc Lập 15 Bước V3.0 Bắt Buộc:**
+5. **Xuất 100% PDF & QA Độc Lập 18 Bước V3.2 Bắt Buộc (Mặc Định Luôn Full):**
    - Chạy `export_dossier_pdf.py --dossier-dir ... --workers 4` xuất 100% tệp `.md` sang `.pdf` A4 (kèm cuốn Gộp Trọn Bộ có bìa).
    - Chạy `qa_dossier_auditor.py --dossier-dir ... --facts-dir ... --strict-clean --require-90y --require-pdf` đạt `Exit code 0`, soi mắt thật trang PDF mẫu bằng `read_file` và in Scorecard iFixAi Grade A trước khi bàn giao.
+6. **Chủ Động Hỏi Dựng Video Tóm Tắt `8–10` Phút (`1080p`) Sau Khi Người Dùng OK Bộ PDF (`V3.2`):**
+   - Sau khi bàn giao bộ hồ sơ & PDF và người dùng xác nhận **OK**, hãy hỏi xem người dùng có muốn làm thêm **Video tóm tắt `8–10` phút `1080p` + `.srt`** không.
+   - Nếu đồng ý: hỏi xin **1–3 ảnh chân dung thật** (nếu không có → tự tạo ảnh minh họa **3D/2D nghệ thuật** hợp Dụng Thần hoặc dùng `auto-2d3d`); chạy `destiny_video_pipeline.py --check-env` để tự chọn tầng **Pro (`ai33.pro` / `Suno` / `Flow Music`)** nếu máy có sẵn hoặc tự chuyển sang **Miễn phí `0đ` (`edge-tts` / nhạc nền Ambient Ngũ Cung sạch bản quyền)**, master `-14.0 LUFS` và soi lưới ảnh `3×3` bằng `read_file` trước khi bàn giao.
 ```
 
 ---

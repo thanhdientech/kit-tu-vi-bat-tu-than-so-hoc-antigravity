@@ -4,7 +4,7 @@ Toàn bộ 5 thành viên (`destiny-chart-engineer`, `destiny-tuvi-battu-master`
 
 1. **Cấm Tuyệt Đối LLM Tự Nhẩm Lịch / An Sao / Cộng Số (`Deterministic Engine Lock`):**
    - Cấm tự đổi Dương lịch ↔ Âm lịch, cấm tự nhẩm Can Chi, Cục số, vị trí sao hay cộng tổng Thần Số Học bằng trí nhớ LLM.
-   - Mọi ca luận giải bắt buộc chạy trước động cơ Python tất định `skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py` (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips) bằng Python313 (`python`) để xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và Tinh bàn HTML làm **Nguồn Sự Thật Duy Nhất**.
+   - Mọi ca luận giải bắt buộc chạy trước động cơ Python tất định `skills\tu-vi-bat-tu-than-so-hoc\scripts\destiny_pipeline.py` (`iztro-py` `vi-VN` + `lunar_python` 24 Tiết Khí + Pythagoras/Phillips) bằng Python313 (`C:\Users\INFOASIA\AppData\Local\Programs\Python\Python313\python.exe`) để xuất `facts_*.json`, `01_Ho_So_Goc_*_TOOL.md` và Tinh bàn HTML làm **Nguồn Sự Thật Duy Nhất**.
 2. **Hard Stop Khi Thiếu 4 Dữ Kiện Cứng (`Chốt 1B`):**
    - Phải có đủ **Họ tên khai sinh có dấu**, **Giới tính**, **Ngày-Tháng-Năm sinh Dương lịch**, và **Giờ-Phút sinh**.
    - Nếu thiếu giờ sinh: CHỈ được chạy Thần Số Học và 3 trụ Năm–Tháng–Ngày của Bát Tự; tuyệt đối không tự bịa giờ sinh để lập lá số Tử Vi.
@@ -33,3 +33,11 @@ Toàn bộ 5 thành viên (`destiny-chart-engineer`, `destiny-tuvi-battu-master`
 12. **Khóa Lịch 24 Tiết Khí File `05`, Đủ `12/12` Lưu Nguyệt & Sư Phạm Tuổi Nhỏ (`V3.1 Anti-Shift Lock`):**
     - Mọi bảng 12 tháng Dương lịch trong File `05` (mọi năm `2026..2028+`) bắt buộc khóa Can Chi tháng theo **ngày 15 Dương lịch / 24 Tiết Khí** (`Tháng 01 DL = Sửu`, `Tháng 02 DL = Dần`…) từ `lunar_python` — tuyệt đối cấm trộn Can Chi tháng Âm lịch vào cột tháng Dương lịch.
     - Trong `lifetime_90y_engine.py`, `Lưu Nguyệt Tử Vi` tính tuần tự đủ **12 tháng Âm lịch/năm** (`12/12` cung khác nhau, `0` nhảy cóc, `0` lặp cung), đồng bộ cung Đồng Hạn `1–5t`, và **không hiển thị cảnh báo Kim Lâu / Hoang Ốc người lớn cho tuổi nhỏ `≤ 17` tuổi**; dùng `abs(a - b)` thay vì `|a - b|` trong bảng Markdown GFM.
+13. **Luôn Xuất Full Hồ Sơ + `100%` PDF → Hỏi Làm Video Tóm Tắt `8–10` Phút Thích Ứng Free/Pro (`V3.2 Full-PDF-First + Adaptive Video Gate`):**
+    - Mọi yêu cầu xem Tử Vi – Bát Tự – Thần Số Học (cá nhân đơn lẻ hay cả gia đình) **LUÔN xuất kết quả đầy đủ SOP V3.2 kèm `100%` PDF** (10 file lõi `00`–`09`, `15–16` ảnh mũi tên đỏ, `90` năm trọn đời, cuốn Trọn Bộ PDF & QA `Exit code 0`) — không tự ý rút gọn bỏ PDF.
+    - Ngay sau khi bàn giao và **người dùng xác nhận OK**, Agent **chủ động hỏi người dùng có muốn làm thêm Video tóm tắt `8–10` phút Full HD (`1080p` + `.srt`) hay không** (chỉ dựng video khi người dùng đồng ý).
+    - Nếu người dùng đồng ý làm video, áp dụng cơ chế tự thích ứng tài nguyên theo máy (`scripts/destiny_video_pipeline.py` & `references/09-quy-trinh-video-tom-tat-menh-ly-va-fallback-mien-phi.md`):
+      - **Ảnh nhân vật:** Hỏi người dùng gửi **1–3 ảnh thật** (cắt khung sạch, soi mắt thật loại sạch biển số xe/thông tin nhạy cảm); **nếu không có ảnh thật** → tự tạo **ảnh minh họa 3D/2D nghệ thuật** (`image-generator` hoặc đồ họa 2D/3D Ngũ Hành tích hợp `0đ`).
+      - **Giọng đọc:** Có `ai33.pro` trên máy thì dùng `ai33.pro`; **không có** → tự fallback sang **giọng đọc miễn phí `0đ`** (`edge-tts` / `gTTS`).
+      - **Nhạc nền (`15%–20%`, chuẩn `-14.0 LUFS`):** Có nhạc **Suno / Google Flow Music** hoặc file người dùng cung cấp thì dùng; **không có** → tự dùng **nhạc nền miễn phí `0đ`** (nhạc royalty-free cục bộ hoặc bộ tổng hợp Ambient Ngũ Cung sạch bản quyền tích hợp sẵn).
+      - Bắt buộc qua kiểm định âm lượng `-14.0 ± 0.6 LUFS`, `0` chuyển đoạn gấp và soi mắt thật lưới ảnh `3×3` bằng `read_file` trước khi bàn giao.

@@ -1,12 +1,12 @@
 {
   "name": "team-tu-vi-bat-tu-than-so-hoc",
   "displayName": "Team 16: Chiêm Tinh & Phong Thủy — Tử Vi, Bát Tự, Thần Số Học & Thiên Kỷ Nghê Hải Hạ",
-  "version": "1.1.0",
-  "description": "Đội ngũ 5 nhân sự AI chuyên lập lá số Tử Vi Đẩu Số (iztro-py), Tứ Trụ Bát Tự 24 Tiết Khí, Thần Số Học Pythagoras và Phong Thủy Dương Trạch 64 Cục • Kinh Dịch 64 Quẻ (Thiên Kỷ — Nghê Hải Hạ): xuất hồ sơ SOP V3.0, Tinh bàn HTML và kiểm toán độc lập 13 bước.",
+  "version": "1.2.0",
+  "description": "Đội ngũ 5 nhân sự AI chuyên lập lá số Tử Vi Đẩu Số (iztro-py), Tứ Trụ Bát Tự 24 Tiết Khí, Thần Số Học Pythagoras và Phong Thủy Dương Trạch 64 Cục • Kinh Dịch 64 Quẻ (Thiên Kỷ — Nghê Hải Hạ): luôn xuất hồ sơ FULL SOP V3.2 + 90 năm + 100% PDF, hỏi dựng Video tóm tắt 8–10 phút 1080p thích ứng Free/Pro & kiểm toán độc lập.",
   "author": "INFOASIA",
   "suggestedPrompts": [
-    "Lập lá số Tử Vi, Tứ Trụ Bát Tự 24 Tiết Khí và Thần Số Học kèm Tinh bàn HTML cho 1 cá nhân",
-    "Xuất trọn bộ Hồ sơ Mệnh Thư SOP V3.0 kèm phương án Phong Thủy Dương Trạch hóa giải theo Thiên Kỷ Nghê Hải Hạ",
+    "Lập hồ sơ Tử Vi, Bát Tự 24 Tiết Khí, Thần Số Học trọn bộ 90 năm kèm 100% PDF & hỏi dựng Video tóm tắt 8-10 phút",
+    "Xuất trọn bộ Hồ sơ Mệnh Thư SOP V3.2 cho cả gia đình kèm đối chiếu tương hợp, 100% PDF và QA độc lập",
     "Xem Phong Thủy Dương Trạch 64 Cục cho nhà ở (phòng ngủ, bếp, phòng khách, WC) theo Hậu Thiên Bát Quái",
     "Phân tích quyết định kinh doanh / sự nghiệp bằng Kinh Dịch 64 Quẻ & khung Tam Tài (Nhân Gian Đạo)"
   ]

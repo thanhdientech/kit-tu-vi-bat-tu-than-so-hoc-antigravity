@@ -624,8 +624,9 @@ def audit_pdf_coverage(dossier_dir: Path, require_pdf: bool = False) -> tuple[li
     total_pages = 0
     seen_pdfs: set[Path] = set()
 
+    is_single_member_dir = bool(list(dossier_dir.glob("facts_*.json")))
     for md in all_mds:
-        if md.parent == dossier_dir:
+        if md.parent == dossier_dir and not is_single_member_dir:
             expected_pdf = dossier_dir / "PDF_Gia_Dinh" / f"{md.stem}.pdf"
         else:
             expected_pdf = md.parent / "PDF" / f"{md.stem}.pdf"

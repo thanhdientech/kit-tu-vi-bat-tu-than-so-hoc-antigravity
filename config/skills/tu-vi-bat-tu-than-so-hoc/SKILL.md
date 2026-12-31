@@ -1,10 +1,10 @@
 ---
 name: tu-vi-bat-tu-than-so-hoc
-description: "Luận giải Tử Vi Đẩu Số (iztro-py), Bát Tự 24 Tiết Khí, Thần Số Học & Phong Thủy Thiên Kỷ Nghê Hải Hạ: xuất hồ sơ SOP V3.0 & tinh bàn HTML."
+description: "Luận giải Tử Vi (iztro-py), Bát Tự 24 Tiết Khí, Thần Số Học & Thiên Kỷ: xuất full 90 năm, 100% PDF & video 1080p Free/Pro."
 group: "Huyền Học & Khai Vấn"
 ---
 
-# Hệ Thống Luận Giải Toàn Diện Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học • Phong Thủy & Kinh Dịch Thiên Kỷ (`SOP V3.0`)
+# Hệ Thống Luận Giải Toàn Diện Tử Vi Đẩu Số • Bát Tự 24 Tiết Khí • Thần Số Học • Phong Thủy & Kinh Dịch Thiên Kỷ (`SOP V3.2`)
 
 <!-- JAVIS_TRIGGER_ARCHIVE_START -->
 ## Khi nào dùng (Triggers & Ngữ cảnh kích hoạt đầy đủ)
@@ -33,6 +33,8 @@ group: "Huyền Học & Khai Vấn"
 | **Động Cơ Lưu Niên Trọn Đời 90 Năm (V3.1)** | [`scripts/lifetime_90y_engine.py`](./scripts/lifetime_90y_engine.py) | Sinh `lifetime_90y_*.json` + 9 thập kỷ (`90` tệp năm × 12 tháng = `1.080` tháng/người), khóa đủ **12/12 cung Lưu Nguyệt/năm** (0 nhảy cóc), ẩn Kim Lâu/Hoang Ốc cho tuổi `≤ 17`, đồng bộ Đồng Hạn `1–5t` & ảnh mũi tên cung Lưu Thái Tuế. |
 | **Xuất PDF 100% Tệp Markdown (V3.1)** | [`scripts/export_dossier_pdf.py`](./scripts/export_dossier_pdf.py) | Xuất PDF A4 đa tiến trình cho **100% tệp `.md`** với tiêu đề H1 tiếng Việt sạch + chân trang thống nhất `QA V3.1` (Gia đình, 10 tệp lõi, cuốn Trọn Bộ, 90 tệp năm + 9 thập kỷ + mục lục 90 năm). |
 | **Trình Kiểm Toán Độc Lập 18 Bước (V3.1)** | [`scripts/qa_dossier_auditor.py`](./scripts/qa_dossier_auditor.py) | Đối chiếu tự động 100% tệp lõi + File `05` (Can Chi 24 Tiết Khí ngày 15 DL) + 90 năm (`12/12` Lưu Nguyệt/năm, ẩn hạn `≤ 17t`), quét trùng sao, GFM table, 100% MD↔PDF bằng `fitz` & `--strict-clean`. |
+| **Dựng Video Tóm Tắt `8–10p` Free/Pro (V3.2)** | [`scripts/destiny_video_pipeline.py`](./scripts/destiny_video_pipeline.py) | Tự động nhận diện máy (`--check-env`): ảnh thật hoặc 3D/2D nghệ thuật, giọng `ai33.pro` hoặc miễn phí `edge-tts`, nhạc `Suno/Flow` hoặc miễn phí Ambient Ngũ Cung `-14 LUFS`, xuất MP4 `1080p` + `.srt` + QA `3×3`. |
+| **SOP Video Mệnh Lý & Fallback Miễn Phí** | [`references/09-quy-trinh-video-tom-tat-menh-ly-va-fallback-mien-phi.md`](./references/09-quy-trinh-video-tom-tat-menh-ly-va-fallback-mien-phi.md) | Quy trình 2 chặng (Luôn xuất Full + `100%` PDF → Hỏi người dùng làm video sau khi OK), kịch bản 9 chương Micro-Beat, bố cục Cinema 3 vùng `0` đè chữ & cổng QA 4 Nguyên Tắc Vàng. |
 | **Danh Mục Trích Dẫn Cổ Thư & Chương Mục** | [`references/08-danh-muc-trich-dan-co-thu-va-toa-do-chuong-muc.md`](./references/08-danh-muc-trich-dan-co-thu-va-toa-do-chuong-muc.md) | Bảng tra tọa độ Quyển/Chương/Mục chuẩn xác cho 12 nhóm luận giải (cấm bịa số trang ảo) & quy chuẩn nhúng ảnh minh chứng. |
 | **Mẫu Dữ Liệu Đầu Vào Chuẩn JSON** | [`examples/sample_profiles.json`](./examples/sample_profiles.json) | Khung JSON mẫu ẩn danh cho chế độ chạy 1 người hoặc chạy hàng loạt cho cả gia đình / đội nhóm. |
 | **SOP V3.0: Kiến Trúc 10 File & Quy Tắc** | [`references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md`](./references/01-sop-v3-kien-truc-10-file-va-quy-tac-bat-bien.md) | 6 nguyên tắc bất biến, cấu trúc chi tiết 10 tệp hồ sơ cá nhân (`00`..`09`), phân tầng Người lớn vs Trẻ nhỏ & mẫu Prompt chuyên sâu. |
@@ -67,15 +69,26 @@ group: "Huyền Học & Khai Vấn"
 
 ### Bước 4 — Sinh Ảnh Minh Chứng 14 Cung, Trọn Đời 90 Năm & Xuất 100% PDF (`V3.0`)
 ```powershell
-$PY = "python"
-$SK = "$HOME\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts"
+$PY = "C:\Users\INFOASIA\AppData\Local\Programs\Python\Python313\python.exe"
+$SK = "C:\Users\INFOASIA\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts"
 & $PY "$SK\generate_palace_screenshots.py" --dossier-dir "<thu_muc_xuat>"
 & $PY "$SK\lifetime_90y_engine.py" --dossier-dir "<thu_muc_xuat>" --current-year 2026 --span-years 90
 & $PY "$SK\export_dossier_pdf.py" --dossier-dir "<thu_muc_xuat>" --workers 4
 ```
 
-### Bước 5 — Kiểm Toán Độc Lập V3.0 (`Exit code 0` + Soi Mắt Thật PDF/Ảnh)
+### Bước 5 — Kiểm Toán Độc Lập V3.2 (`Exit code 0` + Soi Mắt Thật PDF/Ảnh)
 - Chạy trình kiểm toán độc lập xác minh `0` lỗi số liệu, `0` trùng sao, đủ `90/90` năm × `12` tháng, đủ `100%` MD↔PDF và sạch bản xuất bản:
   ```powershell
   & $PY "$SK\qa_dossier_auditor.py" --dossier-dir "<thu_muc_xuat>" --facts-dir "<thu_muc_xuat>" --strict-clean --require-90y --require-pdf
   ```
+
+### Bước 6 — Hỏi Người Dùng Làm Video Tóm Tắt `8–10 Phút` (`1080p`) Sau Khi OK Bộ PDF (`V3.2`)
+- **Luôn bàn giao trọn bộ Hồ sơ FULL + `100%` PDF trước**; ngay khi người dùng xác nhận **OK**, chủ động hỏi có muốn dựng thêm **Video tóm tắt `8–10 phút` (`1080p` + `.srt`)** không (xem chi tiết tại [`references/09-quy-trinh-video-tom-tat-menh-ly-va-fallback-mien-phi.md`](./references/09-quy-trinh-video-tom-tat-menh-ly-va-fallback-mien-phi.md)).
+- Nếu người dùng đồng ý:
+  1. Hỏi xin **1–3 ảnh thật** (nếu không có → tự tạo minh họa **3D/2D nghệ thuật** hợp Dụng Thần hoặc bật `auto-2d3d`).
+  2. Chạy kiểm tra tài nguyên máy (`--check-env`) để tự chọn tầng **Pro (`ai33.pro` / `Suno` / `Flow Music`)** hoặc **Miễn phí `0đ` (`edge-tts` / `free-ambient`)**:
+     ```powershell
+     python "<skill_dir>/scripts/destiny_video_pipeline.py" --check-env
+     python "<skill_dir>/scripts/destiny_video_pipeline.py" --script "<script_video.json>" --dossier-dir "<thu_muc_xuat>" --photos "<thu_muc_anh_hoac_bo_trong>" --tts auto --bgm auto --output "<video_1080p.mp4>"
+     ```
+  3. Kiểm định QA (`Exit code 0`, `-14.0 ± 0.6 LUFS`) và mở soi trực tiếp lưới ảnh `3×3` bằng `read_file` (`0` đè chữ, `0` che tinh bàn, `0` lộ biển số/PII) trước khi bàn giao.

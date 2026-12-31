@@ -30,9 +30,9 @@ description: "Phong Thủy Dương Trạch 64 cục, Kinh Dịch 64 quẻ & Tử
 
 | Mảng Thiên Kỷ | Tệp Tài Liệu Chuẩn Tiếng Việt | Khi nào đọc |
 | :--- | :--- | :--- |
-| **Thiên Cơ Đạo (Tử Vi + Diện Tướng + Tạng Phủ)** | `%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\references\05-nghe-hai-ha-thien-co-dao-tu-vi-thuc-chien.md` | Giải lá số Tử Vi 9 bước phái Nghê Hải Hạ, 14 chính tinh, Tứ Hóa, 14 cách cục, 12 địa chi ↔ tạng phủ. |
-| **Địa Mạch Đạo (Dương Trạch 64 Cục & Hóa Giải)** | `%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\references\06-nghe-hai-ha-dia-mach-dao-duong-trach-phong-thuy.md` | Khám nhà ở, áp lưới 9 cung Hậu Thiên Bát Quái, tra 64 cục phòng ngủ–bếp–WC–phòng khách–bàn học/làm việc. |
-| **Nhân Gian Đạo (Kinh Dịch 64 Quẻ & Tiểu Lục Nhâm)** | `%USERPROFILE%\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\references\07-nghe-hai-ha-nhan-gian-dao-kinh-dich-64-que.md` | Tra đủ 64 quẻ Kinh Dịch xử thế, gỡ rối quyết định bằng Tam Tài + 6 Thời Vị, hoặc bấm Tiểu Lục Nhâm. |
+| **Thiên Cơ Đạo (Tử Vi + Diện Tướng + Tạng Phủ)** | `C:\Users\INFOASIA\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\references\05-nghe-hai-ha-thien-co-dao-tu-vi-thuc-chien.md` | Giải lá số Tử Vi 9 bước phái Nghê Hải Hạ, 14 chính tinh, Tứ Hóa, 14 cách cục, 12 địa chi ↔ tạng phủ. |
+| **Địa Mạch Đạo (Dương Trạch 64 Cục & Hóa Giải)** | `C:\Users\INFOASIA\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\references\06-nghe-hai-ha-dia-mach-dao-duong-trach-phong-thuy.md` | Khám nhà ở, áp lưới 9 cung Hậu Thiên Bát Quái, tra 64 cục phòng ngủ–bếp–WC–phòng khách–bàn học/làm việc. |
+| **Nhân Gian Đạo (Kinh Dịch 64 Quẻ & Tiểu Lục Nhâm)** | `C:\Users\INFOASIA\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\references\07-nghe-hai-ha-nhan-gian-dao-kinh-dich-64-que.md` | Tra đủ 64 quẻ Kinh Dịch xử thế, gỡ rối quyết định bằng Tam Tài + 6 Thời Vị, hoặc bấm Tiểu Lục Nhâm. |
 
 ## 3. Luồng Phối Hợp Với Team 16
 - **Gọi độc lập (chỉ xem nhà ở / phong thủy / Kinh Dịch):** Kích hoạt trực tiếp **`destiny-fengshui-iching-master`** (Subagent thứ 5 của Team 16) → trả báo cáo Dương Trạch / Kinh Dịch sạch sẽ, thực tế.

@@ -414,11 +414,12 @@ def main() -> int:
     ddir = Path(args.dossier_dir).resolve()
     total_pdfs = 0
 
-    if not args.only_90y:
+    is_single_member_dir = bool(list(ddir.glob("facts_*.json")))
+    if not args.only_90y and not is_single_member_dir:
         total_pdfs += export_root_family(ddir, skip_existing=args.skip_existing)
 
     members = [sub for sub in sorted(ddir.iterdir()) if sub.is_dir() and list(sub.glob("facts_*.json"))]
-    if not members and list(ddir.glob("facts_*.json")):
+    if not members and is_single_member_dir:
         members = [ddir]
 
     max_workers = max(1, min(args.workers, len(members))) if members else 1
