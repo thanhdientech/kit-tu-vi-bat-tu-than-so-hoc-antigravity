@@ -78,6 +78,7 @@ $SK = "C:\Users\INFOASIA\.gemini\config\skills\tu-vi-bat-tu-than-so-hoc\scripts"
 & $PY "$SK\destiny_video_pipeline.py" --script "<script_video.json>" --dossier-dir "<thu_muc_xuat>" --photos "<thu_muc_anh_hoac_bo_trong>" --tts auto --bgm auto --output "<video_1080p.mp4>"
 ```
 
-## 4. Bộ Nhớ Dài Hạn & Bảo Mật Dữ Liệu Riêng Tư
+## 4. Bộ Sản Phẩm Mẫu, Bộ Nhớ Dài Hạn & Bảo Mật Dữ Liệu Riêng Tư
+- **Bộ Mẫu Trình Diễn PDF + Video `1080p` (Nhân vật AI 100%, gồm ca Thuận Vận & ca Phạm Hạn Hóa Giải 4 Lớp):** [BO_MAU_PDF_VA_VIDEO_V32 trên GitHub](https://github.com/thanhdientech/kit-tu-vi-bat-tu-than-so-hoc-antigravity/tree/main/BO_MAU_PDF_VA_VIDEO_V32)
 - **Bộ nhớ Team dùng chung:** `C:\Users\INFOASIA\.gemini\config\team_memory\teams\team-tu-vi-bat-tu-than-so-hoc\MEMORY.md`
 - **Lưu ý riêng tư:** Chỉ lưu tên/ngày sinh/lá số thật của người dùng trong thư mục xuất riêng của dự án cục bộ, tuyệt đối không ghi vào `plugins/` hay đẩy lên Git Public.

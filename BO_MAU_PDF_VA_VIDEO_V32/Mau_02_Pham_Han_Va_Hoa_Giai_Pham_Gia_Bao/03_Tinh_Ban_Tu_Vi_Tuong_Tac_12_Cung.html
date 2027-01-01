@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinh Bàn Tử Vi - Bát Tự 24 Tiết Khí - Thần Số Học | Phạm Gia Bảo</title>
+<style>
+:root {
+  --bg: #0b1120; --card: #162033; --border: #2c3e5a; --text: #f1f5f9;
+  --muted: #94a3b8; --gold: #f59e0b; --red: #ef4444; --blue: #3b82f6; --emerald: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+.container { max-width: 1340px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 20px; }
+header h1 { color: var(--gold); font-size: 24px; margin-bottom: 6px; }
+header p { color: var(--muted); font-size: 13px; }
+.astrolabe-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, minmax(175px, auto));
+  gap: 8px; background: #050914; padding: 10px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px;
+}
+.palace-cell {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: 0.2s;
+}
+.palace-cell:hover, .palace-cell.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(245,158,11,0.35); }
+.palace-header { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.palace-name { font-weight: 700; color: var(--gold); font-size: 14px; }
+.palace-branch { font-size: 12px; color: var(--muted); }
+.palace-badges { margin: 4px 0; min-height: 18px; }
+.badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+.badge-menh { background: var(--red); color: #fff; }
+.badge-than { background: var(--blue); color: #fff; }
+.badge-lainhan { background: var(--emerald); color: #052e16; }
+.star-major { font-size: 13.5px; font-weight: 700; color: #fbbf24; margin-bottom: 2px; }
+.star-vcd { font-size: 12.5px; font-style: italic; color: #64748b; }
+.hoa-loc { color: #4ade80 !important; }
+.hoa-quyen { color: #60a5fa !important; }
+.hoa-khoa { color: #c084fc !important; }
+.hoa-ky { color: #f87171 !important; }
+.palace-minors { font-size: 11px; color: #cbd5e1; flex-grow: 1; margin-top: 4px; line-height: 1.45; }
+.star-minor { display: inline-block; margin-right: 5px; }
+.palace-footer { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 6px; }
+.palace-dv { color: #38bdf8; font-weight: 600; }
+.center-palace {
+  grid-column: 2 / span 2; grid-row: 2 / span 2; background: linear-gradient(145deg, #17253d, #0d1526);
+  border: 2px solid var(--gold); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.center-title { font-size: 20px; font-weight: 800; color: var(--gold); text-align: center; }
+.center-sub { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 3px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.center-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; font-size: 12.5px; margin: 10px 0; }
+.tsh-box { background: rgba(11,17,32,0.7); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.tsh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tsh-chip { background: #24344d; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+.tsh-chip b, .gold-num { color: var(--gold); font-weight: 700; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+.card h2 { color: var(--gold); font-size: 17px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: #0f172a; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>TINH BÀN TỬ VI ĐẨU SỐ • BÁT TỰ 24 TIẾT KHÍ • THẦN SỐ HỌC</h1>
+    <p>Động cơ tất định Offline: iztro-py (vi-VN) + lunar_python (EightChar) + Pythagoras Dual-Engine</p>
+  </header>
+  <div class="astrolabe-grid">
+    
+        <div class="palace-cell" id="cell-Tỵ" onclick="selectPalace('Tỵ')">
+            <div class="palace-header">
+                <span class="palace-name">Quan Lộc</span>
+                <span class="palace-branch">Quý Tỵ</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major hoa-loc'>Cự Môn (Vượng) [Hóa Lộc]</div></div>
+            <div class="palace-minors"><span class='star-minor'>Hữu Bật</span> <span class='star-minor'>Thiên Mã</span> <span class='star-minor'>Địa Không</span> <span class='star-minor'>Địa Kiếp</span> <span class='star-minor'>Thiên Phúc</span> <span class='star-minor'>Không Vong</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 85 - 94</span>
+                <span>Lâm Quan</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Ngọ" onclick="selectPalace('Ngọ')">
+            <div class="palace-header">
+                <span class="palace-name">Nô Bộc</span>
+                <span class="palace-branch">Giáp Ngọ</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Liêm Trinh (Bình)</div><div class='star-major'>Thiên Tướng (Miếu)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Thiên Khôi</span> <span class='star-minor'>Thiên Diêu</span> <span class='star-minor'>Thiên Trù</span> <span class='star-minor'>Thiên Thương</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 75 - 84</span>
+                <span>Quan Đới</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Mùi" onclick="selectPalace('Mùi')">
+            <div class="palace-header">
+                <span class="palace-name">Thiên Di</span>
+                <span class="palace-branch">Ất Mùi</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Thiên Lương (Vượng)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Ân Quang</span> <span class='star-minor'>Hoa Cái</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 65 - 74</span>
+                <span>Mục Dục</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Thân" onclick="selectPalace('Thân')">
+            <div class="palace-header">
+                <span class="palace-name">Tật Ách</span>
+                <span class="palace-branch">Bính Thân</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Thất Sát (Miếu)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Đà La</span> <span class='star-minor'>Hồng Loan</span> <span class='star-minor'>Thiên Tài</span> <span class='star-minor'>Thiên Thọ</span> <span class='star-minor'>Phong Cáo</span> <span class='star-minor'>Thiên Vu</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 55 - 64</span>
+                <span>Trường Sinh</span>
+            </div>
+        </div>
+    
+        <div class="palace-cell" id="cell-Thìn" onclick="selectPalace('Thìn')">
+            <div class="palace-header">
+                <span class="palace-name">Điền Trạch</span>
+                <span class="palace-branch">Nhâm Thìn</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Tham Lang (Miếu)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Văn Xương [Hóa Kỵ]</span> <span class='star-minor'>Linh Tinh</span> <span class='star-minor'>Thiên Đức</span> <span class='star-minor'>Triệt Lộ</span> <span class='star-minor'>Quả Tú</span> <span class='star-minor'>Âm Sát</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 95 - 104</span>
+                <span>Đế Vượng</span>
+            </div>
+        </div>
+    <div class="center-palace">
+      <div>
+        <div class="center-title">Phạm Gia Bảo</div>
+        <div class="center-sub">Âm Nam • Nơi sinh: TP. Hồ Chí Minh • Nạp âm: <b>Lộ Bàng Thổ</b></div>
+      </div>
+      <div class="center-grid">
+        <div><b>Dương lịch:</b> 1991-07-16 (11:30)</div>
+        <div><b>Âm lịch:</b> Ngày 05 tháng 06 năm Tân Mùi (1991)</div>
+        <div><b>Tứ Trụ (Tiết Khí):</b> <span class="gold-num">Tân Mùi — Ất Mùi — Đinh Hợi — Bính Ngọ</span></div>
+        <div><b>Nhật Chủ:</b> Đinh (Hỏa)</div>
+        <div><b>Cục số:</b> <span class="gold-num">Thổ Ngũ Cục</span></div>
+        <div><b>Mệnh / Thân:</b> Sửu / Mệnh (Sửu)</div>
+        <div><b>Chủ Mệnh / Thân:</b> Cự Môn / Thiên Tướng</div>
+        <div><b>Lai Nhân Cung:</b> Phúc Đức (Tân Mão)</div>
+      </div>
+      <div class="tsh-box">
+        <div style="font-size:12px;font-weight:700;color:#38bdf8;">CHỈ SỐ THẦN SỐ HỌC CỐT LÕI</div>
+        <div class="tsh-chips">
+          <div class="tsh-chip">Đường Đời: <b>7</b></div>
+          <div class="tsh-chip">Chủ Đạo (Phillips): <b>7</b></div>
+          <div class="tsh-chip">Sứ Mệnh: <b>1</b></div>
+          <div class="tsh-chip">Linh Hồn: <b>9</b></div>
+          <div class="tsh-chip">Nhân Cách: <b>1</b></div>
+          <div class="tsh-chip">Trưởng Thành: <b>8</b></div>
+          <div class="tsh-chip">Lý Trí: <b>7</b></div>
+          <div class="tsh-chip">Cân Bằng: <b>7</b></div>
+          <div class="tsh-chip">Năm CN 2027: <b>7</b></div>
+        </div>
+      </div>
+    </div>
+    
+        <div class="palace-cell" id="cell-Dậu" onclick="selectPalace('Dậu')">
+            <div class="palace-header">
+                <span class="palace-name">Tài Bạch</span>
+                <span class="palace-branch">Đinh Dậu</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Thiên Đồng (Bình)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Tả Phù</span> <span class='star-minor'>Lộc Tồn</span> <span class='star-minor'>Thiên Quan</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 45 - 54</span>
+                <span>Dưỡng</span>
+            </div>
+        </div>
+    
+        <div class="palace-cell" id="cell-Mão" onclick="selectPalace('Mão')">
+            <div class="palace-header">
+                <span class="palace-name">Phúc Đức</span>
+                <span class="palace-branch">Tân Mão</span>
+            </div>
+            <div class="palace-badges"><span class='badge badge-lainhan'>LAI NHÂN</span></div>
+            <div class="palace-majors"><div class='star-major'>Thái Âm (Hãm)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Hỏa Tinh</span> <span class='star-minor'>Phụng Các</span> <span class='star-minor'>Thiên Nguyệt</span> <span class='star-minor'>Phi Liêm</span> <span class='star-minor'>Niên Giải</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 105 - 114</span>
+                <span>Suy</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Tuất" onclick="selectPalace('Tuất')">
+            <div class="palace-header">
+                <span class="palace-name">Tử Tức</span>
+                <span class="palace-branch">Mậu Tuất</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Vũ Khúc (Miếu)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Văn Khúc [Hóa Khoa]</span> <span class='star-minor'>Kình Dương</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 35 - 44</span>
+                <span>Thai</span>
+            </div>
+        </div>
+    
+        <div class="palace-cell" id="cell-Dần" onclick="selectPalace('Dần')">
+            <div class="palace-header">
+                <span class="palace-name">Phụ Mẫu</span>
+                <span class="palace-branch">Canh Dần</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Tử Vi (Vượng)</div><div class='star-major'>Thiên Phủ (Miếu)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Thiên Việt</span> <span class='star-minor'>Thiên Hỷ</span> <span class='star-minor'>Thiên Hình</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 115 - 124</span>
+                <span>Bệnh</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Sửu" onclick="selectPalace('Sửu')">
+            <div class="palace-header">
+                <span class="palace-name">Mệnh</span>
+                <span class="palace-branch">Tân Sửu</span>
+            </div>
+            <div class="palace-badges"><span class='badge badge-menh'>MỆNH</span> <span class='badge badge-than'>THÂN</span></div>
+            <div class="palace-majors"><div class='star-major'>Thiên Cơ (Hãm)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Tam Thai</span> <span class='star-minor'>Bát Tọa</span> <span class='star-minor'>Thiên Quý</span> <span class='star-minor'>Phá Toái</span> <span class='star-minor'>Thiên Hư</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 5 - 14</span>
+                <span>Tử</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Tý" onclick="selectPalace('Tý')">
+            <div class="palace-header">
+                <span class="palace-name">Huynh Đệ</span>
+                <span class="palace-branch">Canh Tý</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major'>Phá Quân (Miếu)</div></div>
+            <div class="palace-minors"><span class='star-minor'>Hàm Trì</span> <span class='star-minor'>Giải Thần</span> <span class='star-minor'>Đài Phụ</span> <span class='star-minor'>Nguyệt Đức</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 15 - 24</span>
+                <span>Mộ</span>
+            </div>
+        </div>
+        <div class="palace-cell" id="cell-Hợi" onclick="selectPalace('Hợi')">
+            <div class="palace-header">
+                <span class="palace-name">Phu Thê</span>
+                <span class="palace-branch">Kỷ Hợi</span>
+            </div>
+            <div class="palace-badges"></div>
+            <div class="palace-majors"><div class='star-major hoa-quyen'>Thái Dương (Hãm) [Hóa Quyền]</div></div>
+            <div class="palace-minors"><span class='star-minor'>Long Trì</span> <span class='star-minor'>Tuần Không</span> <span class='star-minor'>Thiên Khốc</span></div>
+            <div class="palace-footer">
+                <span class="palace-dv">ĐV: 25 - 34</span>
+                <span>Tuyệt</span>
+            </div>
+        </div>
+  </div>
+
+  <div class="card">
+    <h2>TỨ TRỤ BÁT TỰ CHUẨN 24 TIẾT KHÍ (Tiểu Thử (1991-07-07 22:52:59) → Lập Thu (1991-08-08 08:37:15))</h2>
+    <table>
+      <thead><tr><th>Trụ</th><th>Can Chi</th><th>Ngũ Hành</th><th>Nạp Âm</th><th>Thập Thần</th><th>Tàng Can</th><th>Trường Sinh</th><th>Không Vong</th></tr></thead>
+      <tbody><tr><td><b>Trụ Năm</b></td><td><b>Tân Mùi</b></td><td>Kim-Thổ</td><td>Lộ Bàng Thổ</td><td>Thiên Tài</td><td>Kỷ (Thổ - Thực Thần), Đinh (Hỏa - Tỷ Kiên), Ất (Mộc - Thiên Ấn)</td><td>Quan Đới</td><td>Tuất Hợi</td></tr><tr><td><b>Trụ Tháng (24 Tiết Khí)</b></td><td><b>Ất Mùi</b></td><td>Mộc-Thổ</td><td>Sa Trung Kim</td><td>Thiên Ấn</td><td>Kỷ (Thổ - Thực Thần), Đinh (Hỏa - Tỷ Kiên), Ất (Mộc - Thiên Ấn)</td><td>Quan Đới</td><td>Thìn Tỵ</td></tr><tr><td><b>Trụ Ngày (Nhật Chủ)</b></td><td><b>Đinh Hợi</b></td><td>Hỏa-Thủy</td><td>Ốc Thượng Thổ</td><td>Nhật Chủ</td><td>Nhâm (Thủy - Chính Quan), Giáp (Mộc - Chính Ấn)</td><td>Thai</td><td>Ngọ Mùi</td></tr><tr><td><b>Trụ Giờ</b></td><td><b>Bính Ngọ</b></td><td>Hỏa-Hỏa</td><td>Thiên Hà Thủy</td><td>Kiếp Tài</td><td>Đinh (Hỏa - Tỷ Kiên), Kỷ (Thổ - Thực Thần)</td><td>Lâm Quan</td><td>Dần Mão</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4 ĐỈNH CAO KIM TỰ THÁP & THÁCH THỨC CUỘC ĐỜI</h2>
+    <table>
+      <thead><tr><th>Chặng Đỉnh</th><th>Độ Tuổi</th><th>Năm Diễn Ra</th><th>Con Số Đỉnh Cao</th><th>Thách Thức</th></tr></thead>
+      <tbody><tr><td><b>Đỉnh 1</b></td><td>Đầu đời – 29 tuổi</td><td>Đến 2020</td><td class='gold-num'>5</td><td>Thách thức <b>0</b></td></tr><tr><td><b>Đỉnh 2</b></td><td>30 – 38 tuổi</td><td>2021 – 2029</td><td class='gold-num'>9</td><td>Thách thức <b>5</b></td></tr><tr><td><b>Đỉnh 3</b></td><td>39 – 47 tuổi</td><td>2030 – 2038</td><td class='gold-num'>5</td><td>Thách thức <b>5</b></td></tr><tr><td><b>Đỉnh 4</b></td><td>48 – 56+ tuổi</td><td>Từ 2039 về sau</td><td class='gold-num'>9</td><td>Thách thức <b>5</b></td></tr></tbody>
+    </table>
+  </div>
+</div>
+<script>
+function selectPalace(chi) {
+  document.querySelectorAll('.palace-cell').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('cell-' + chi);
+  if (el) el.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -50,6 +50,13 @@ Kích hoạt Team 16 (`team-tu-vi-bat-tu-than-so-hoc`) theo chuẩn SOP V3.2 (c�
 
 ---
 
+## Bộ Sản Phẩm Mẫu Trình Diễn (PDF Có Ảnh Mũi Tên + Video `1080p` Chuẩn `-14 LUFS`)
+Xem trực tiếp 2 bộ mẫu nhân vật giả định AI `100%` sạch bản quyền tại thư mục **[`BO_MAU_PDF_VA_VIDEO_V32/`](./BO_MAU_PDF_VA_VIDEO_V32/)**:
+1. **Mẫu 02 — Bắt Bệnh Phạm Hạn Nặng `2027` & Phác Đồ Hóa Giải 4 Lớp** *(Trực Thái Tuế + Tam Tai + Kim Lâu Thân + Quan Lộc Không Kiếp + Bát Tự Tam Mùi → Hóa giải bằng Song Hóa Khoa, Lộc Tồn, Dụng Thần Thủy–Kim & Dương Trạch 64 Cục Nghê Hải Hạ)*: [`Mau_02_Pham_Han_Va_Hoa_Giai_Pham_Gia_Bao/`](./BO_MAU_PDF_VA_VIDEO_V32/Mau_02_Pham_Han_Va_Hoa_Giai_Pham_Gia_Bao/)
+2. **Mẫu 01 — Ca Thuận Vận Phát Triển & Chiến Lược Bứt Phá** *(Tử Vi Hóa Quyền · Đại Vận Thiên Lương Hóa Lộc · Đường Đời 8 & Tam Master 11)*: [`Mau_01_Thuan_Van_Phat_Trien_Tran_Minh_Khang/`](./BO_MAU_PDF_VA_VIDEO_V32/Mau_01_Thuan_Van_Phat_Trien_Tran_Minh_Khang/)
+
+---
+
 ## Hỗ Trợ & Bản Quyền
 - Hướng dẫn cài đặt máy mới chi tiết: xem [`HUONG_DAN_CAI_DAT_MAY_MOI.md`](./HUONG_DAN_CAI_DAT_MAY_MOI.md).
 - Bộ công cụ dành riêng cho học viên đã đăng ký khóa học tại **THANH ĐIỀN.COM** — vui lòng không chia sẻ công khai ra bên ngoài.
